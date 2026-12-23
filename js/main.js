@@ -173,3 +173,8 @@ gocur();resize();durum();requestAnimationFrame(dongu);
 /* bütün dosyalar yüklendikten sonra */
 AG.bagla();
 if(AG.gelenKod)$('onlb').click();
+/* iPhone büyütme ayarını dinlemez: hareketi durdur, yine de büyüdüyse eski haline getir */
+for(const t of['gesturestart','gesturechange','dblclick'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+{let son=0;$('hud').addEventListener('touchend',e=>{const t=Date.now();if(t-son<400&&e.cancelable&&!e.target.closest('button,#istem'))e.preventDefault();son=t},{passive:false});$('game').addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false})}
+if(window.visualViewport){const v=visualViewport,m=document.querySelector('meta[name=viewport]'),ilk=m.content;let z;v.addEventListener('resize',()=>{clearTimeout(z);if(v.scale>1.02)z=setTimeout(()=>{m.content=ilk.replace('initial-scale=1','initial-scale=1.001');setTimeout(()=>m.content=ilk,60)},250)})}
