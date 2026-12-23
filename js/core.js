@@ -97,10 +97,10 @@ addEventListener('keydown',e=>{
    return
  }
  if(!inGame())return;
- if(G.L?.halay?.biz&&!['KeyE','KeyF','Space','Escape','KeyP'].includes(c)){e.preventDefault();return}
- if(['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(c))e.preventDefault();
+ if(G.L?.halay?.biz&&!['KeyE','KeyF','Space','Escape','KeyP','Enter'].includes(c)){e.preventDefault();return}
+ if(['Space','Tab','Enter','NumpadEnter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(c))e.preventDefault();
  if(!c||K[c]||e.repeat)return;K[c]=1;
- const n={Space:()=>IN.jump=true,KeyE:()=>IN.use=true,KeyF:()=>IN.use=true,KeyC:()=>IN.crouch=!IN.crouch,ControlLeft:()=>IN.crouch=!IN.crouch,KeyV:()=>G.kamera(),KeyQ:()=>P.buyu(),KeyO:()=>!S.online||G.L?.mod==='duello'?0:UI.online(),KeyI:()=>UI.canta(),Tab:()=>UI.canta(),KeyK:()=>UI.beceri(),KeyT:()=>UI.tarif(),KeyH:()=>P.icIksir(),KeyG:()=>P.sisAt(),KeyB:oncekiSilah,KeyM:isaretDegistir,KeyJ:()=>AG.acik()?AG.isinlan():0,Escape:()=>UI.duraklat(),KeyP:()=>UI.duraklat()}[c];n&&n();
+ const n={Space:()=>IN.jump=true,KeyE:()=>IN.use=true,KeyF:()=>IN.use=true,KeyC:()=>IN.crouch=!IN.crouch,ControlLeft:()=>IN.crouch=!IN.crouch,KeyV:()=>G.kamera(),KeyQ:()=>P.buyu(),KeyO:()=>!S.online||G.L?.mod==='duello'?0:UI.online(),KeyI:()=>UI.canta(),Tab:()=>UI.canta(),KeyK:()=>UI.beceri(),KeyT:()=>UI.tarif(),KeyH:()=>P.icIksir(),KeyG:()=>P.sisAt(),KeyB:oncekiSilah,KeyM:isaretDegistir,KeyJ:()=>AG.acik()?AG.isinlan():0,Enter:()=>UI.yaz(),NumpadEnter:()=>UI.yaz(),Escape:()=>UI.duraklat(),KeyP:()=>UI.duraklat()}[c];n&&n();
  if(/^Digit[1-5]$/.test(c))P.sec(SILAH[+c[5]-1]);
  if(c==='KeyX'&&S.lagim)P.sec(P.w==='kazma'?'el':'kazma');
  if(c==='KeyR'&&G.L?.yer)yerDestek();
@@ -121,7 +121,7 @@ const SILAH=['el','hancer','kilic','yay','kement'],SILAHAD={el:'Boş el',hancer:
   addEventListener('pointerup',up);addEventListener('pointercancel',up);
   let teker=-100;
   c.addEventListener('wheel',e=>{if(!inGame()||G.L?.yer||!e.deltaY||e.ctrlKey||e.timeStamp-teker<122)return;teker=e.timeStamp;const l=SILAH.filter(x=>x!=='kement'||S.kement),i=l.indexOf(P.w);P.sec(l[(i+(e.deltaY>0?1:-1)+l.length)%l.length])},{passive:true});
-  document.addEventListener('pointerlockchange',()=>{const was=IN.locked;IN.locked=document.pointerLockElement===c;if(was&&!IN.locked&&inGame())UI.duraklat()});
+  document.addEventListener('pointerlockchange',()=>{const was=IN.locked;IN.locked=document.pointerLockElement===c;if(was&&!IN.locked&&inGame()&&$('yazi').hidden)UI.duraklat()});
   // dokunmatik kol
   const J=$('joy'),n=$('nub');let id=null;
   const mv=e=>{const b=J.getBoundingClientRect(),r=b.width/2;let x=(e.clientX-b.left-r)/r,y=(e.clientY-b.top-r)/r;const l=Math.hypot(x,y),f=l?Math.min(1,Math.max(0,(l-.09)/.91))/l:0;x*=f;y*=f;IN.mx=x;IN.my=-y;n.style.transform=`translate(${x*r*.6}px,${y*r*.6}px)`};

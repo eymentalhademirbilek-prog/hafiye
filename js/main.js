@@ -2,7 +2,7 @@
 function temizle(){const L=G.L;if(!L)return;if(L.izK){L.izK.mesh.geometry.dispose();L.izK.mesh.material.dispose()}for(const q of L.izler||[])q.dot.material.dispose();L.sun?.shadow.map?.dispose();if(L.tun)tunelSil(L);L.scene.traverse(o=>{if(o.name==='halayKilim'){o.material.map.dispose();o.material.dispose()}if(o.isMesh&&o.geometry!==poolGeo&&o.geometry!==coneGeo)o.geometry.dispose();if(o.name==='otlar'||o.material?.map===dumanTex)o.material.dispose();if(o.isSprite&&o.material.map&&o.material.map!==dumanTex&&o.material.map!==glowTex&&!Object.values(SEMBOL).includes(o.material)){o.material.map.dispose();o.material.dispose()}})}
 function yukle(t,fn){UI.kara=true;$('menu').hidden=true;UI.menude=false;const k=$('kara');k.textContent=t;k.classList.add('on');setTimeout(()=>{G.play=false;$('toasts').replaceChildren();temizle();fn();oyunaDon();portre();UI.hud();setTimeout(()=>{k.classList.remove('on');UI.kara=false;G_lock()},350)},420)}
 function oyunaDon(){G.studio=null;G.play=true;tension=0;document.body.classList.add('oyun');document.body.classList.toggle('touch',IN.touch);UI.hud()}
-function git(n,a,il=''){ilGec(il);if(G.L?.tip==='gorev'){S.saat=8;S.gun=(S.gun||1)+1}yukle(ilAd(il),()=>{sehirKur(n==='yayla'?'yayla':a);if(!S.ogren.sehir){S.ogren.sehir=1;save();setTimeout(()=>UI.toast('Vezir saray kapısında. Seferleri ondan alırsın',6),900);setTimeout(()=>UI.toast('Demirci, büyücü, derici ve atçı meydanın çevresinde',6),4500)}})}
+function git(n,a,il=''){if(n==='sehir'&&!a&&AG.oda?.kod)a='ortak';ilGec(il);if(G.L?.tip==='gorev'){S.saat=8;S.gun=(S.gun||1)+1}yukle(ilAd(il),()=>{sehirKur(n==='yayla'?'yayla':a);if(!S.ogren.sehir){S.ogren.sehir=1;save();setTimeout(()=>UI.toast('Vezir saray kapısında. Seferleri ondan alırsın',6),900);setTimeout(()=>UI.toast('Demirci, büyücü, derici ve atçı meydanın çevresinde',6),4500)}})}
 function baslat(M,gun,asker=0,kusat=0){yukle(kusat?`${M.sehir} kuşatması`:`${M.sehir}, ${M.yil}`,()=>{gorevKur(M,gun,asker,kusat);G.L.askerN=asker;if(!asker&&!kusat&&!gun)setTimeout(rehber,600);G.L.basH=P.hp;if(G.L.dost&&!S.ogren.emir){S.ogren.emir=1;save();setTimeout(()=>UI.toast(IN.touch?'Askerlerine “Emir” düğmesiyle emir ver':'Askerlerine 6, 7, 8 ve 9 tuşlarıyla emir ver',7),1500)}})}
 function anaMenu(){if(G.L?.halay?.biz)G.L.halay.birak();if(G.L?.halay)G.L.halay.duy=false;AG.birak();ORT.birak();if(S.online)AG.ayar(false);G.play=false;G.studio=null;tension=0;document.body.classList.remove('oyun','sine','halayda','yakinis');$('pan').hidden=true;UI.menude=true;$('menu').hidden=false;durum()}
 /* dünya adımı */
@@ -12,8 +12,8 @@ let son=0;
 function dongu(t){requestAnimationFrame(dongu);const dt=Math.min(.05,(t-son)/1000||0);son=t;if(document.hidden||UI.menude&&!G.cine){KAL.t=KAL.n=0;return}if(G.play&&t>8000)KAL.gorevli(dt);
   if(G.cine){G.t+=dt;G.cine.update(dt);if(G.L&&!G.studio)IS.adim(G.L,dt);CIZ.kare();return}
   if(G.studio){G.t+=dt;G.studio.update(dt);if(G.studio)CIZ.kare();return}
-  if(!G.L)return;if(G.play&&(!dlg.open||(G.L.mod==='duello'||G.L.ort)&&!G.L.bitti)&&!UI.kara)adim(dt);CIZ.kare()}
-const durum=()=>{$('cont').childNodes[1].textContent=S.look?'Devam et':'Hikâyeye başla';$('new').hidden=!S.look;$('who').textContent=S.alias&&S.look?`${S.alias}, seviye ${S.lvl}`:'';const n=S.found.length;$('hint').textContent=n===3?'Üç gizli notu da buldun.':n?`Gizli not: ${n}/3. Fenerini gezdirmeye devam et.`:'Fenerini manzarada gezdir, gizli notları bul.'};
+  if(!G.L)return;if(G.play&&(!dlg.open||(G.L.mod==='duello'||G.L.ort||G.L.tip==='sehir'&&AG.acik())&&!G.L.bitti)&&!UI.kara)adim(dt);CIZ.kare()}
+const durum=()=>{$('cont').childNodes[1].textContent=S.look?'Devam et':'Hikâyeye başla';$('new').hidden=!S.look;{const k=!AG.claude()&&S.look&&AG.kayitli();$('onls').textContent=k?`Sunucun ${ODA.goster(k)}`:''}$('who').textContent=S.alias&&S.look?`${S.alias}, seviye ${S.lvl}`:'';const n=S.found.length;$('hint').textContent=n===3?'Üç gizli notu da buldun.':n?`Gizli not: ${n}/3. Fenerini gezdirmeye devam et.`:'Fenerini manzarada gezdir, gizli notları bul.'};
 {
 /* Menüdeki Haliç manzarası tek sefer çizilir. Oyun dünyasının rastgele sayılarını etkilemez. */
 let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
@@ -158,7 +158,7 @@ const mektup=()=>{UI.ac('Mühürlü mektup',`<p id="letter">${scr(0)}</p><button
   kir:()=>{sfx('ac');$('seal').hidden=true;let k=S.anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches?0:999;clearInterval(dec);dec=setInterval(()=>{k+=3;const l=$('letter');if(!l)return clearInterval(dec);if(k>=TXT.length){clearInterval(dec);l.textContent=TXT;$('mb').hidden=false}else l.textContent=scr(k)},35)},
   devam:()=>{UI.kapa();yeniOyun();$('menu').hidden=true;UI.menude=false;karakterEkran(false,()=>sinema(()=>{S.look&&UI.harita(true)}))}},false);UI.kapanmaz=false};
 $('new').onclick=()=>{if(S.look&&(S.xp||S.lvl>1||Object.keys(S.done).length))UI.ac('Yeni oyun',`<p>${esc(S.alias)} adlı kaydın silinecek: seviye ${S.lvl}, ${akT(S.akce)}, ${Object.keys(S.done).length} görev.</p><div class="row"><button class="go" data-a="e">Sil ve yeniden başla</button></div>`,{e:mektup});else mektup()};
-$('onlb').onclick=()=>{if(!S.look){UI.ac('Online oyna','<p>Önce hikâyede karakterini yap. Online’a aynı karakterle girersin.</p><div class="row"><button class="go" data-a="m">Karakterini yap</button></div>',{m:()=>{UI.kapa();yeniOyun();$('menu').hidden=true;UI.menude=false;karakterEkran(false,()=>{anaMenu();AG.ayar(true);AG.geriGel()||UI.online()})}});return}AG.ayar(true);UI.online()};
+$('onlb').onclick=()=>{if(!S.look){UI.ac('Online oyna','<p>Önce hikâyede karakterini yap. Online’a aynı karakterle girersin.</p><div class="row"><button class="go" data-a="m">Karakterini yap</button></div>',{m:()=>{UI.kapa();yeniOyun();$('menu').hidden=true;UI.menude=false;karakterEkran(false,()=>{anaMenu();AG.ayar(true);AG.geriGel()||UI.online()})}});return}const k=!AG.claude()&&(AG.gelenKod||AG.kayitli());if(k)return AG.sunucuyaGir(k);AG.ayar(true);UI.online()};
 $('cont').onclick=()=>S.look?UI.harita(true):mektup();
 $('opts').onclick=()=>UI.ayar();$('about').onclick=()=>UI.kilavuz();
 /* fener */
@@ -172,9 +172,14 @@ gocur();resize();durum();requestAnimationFrame(dongu);
 }
 /* bütün dosyalar yüklendikten sonra */
 AG.bagla();
+/* sohbet satırı */
+$('yazi').onsubmit=e=>{e.preventDefault();const k=$('yaziK');AG.yaz(k.value);k.value='';UI.yazKapa()};
+$('yaziK').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();UI.yazKapa()}});$('yaziK').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('yaziK')&&!$('yazi').contains(document.activeElement))UI.yazKapa()},180));
+/* kendi adresinde: yeni sürüm yüklendiyse haber ver, yenileyince aynı odaya döner */
+{const v=/ag\.js\?v=(\d+)/.exec([...document.scripts].map(s=>s.src).join())?.[1];if(v&&/^https?:$/.test(location.protocol)){let y='';const bak=async()=>{if(document.hidden)return;try{const r=await fetch('surum.txt?'+Date.now(),{cache:'no-store'});if(r.ok){const t=(await r.text()).trim();if(/^\d{6,14}$/.test(t)&&t!==v)y=t}}catch{}$('yenile').hidden=!y||!!(G.play&&G.L&&(G.L.tip==='gorev'||G.L.mod==='duello')&&!UI.menude)};setInterval(bak,60000);setTimeout(bak,4000);document.addEventListener('visibilitychange',bak);$('yenile').querySelector('button').onclick=()=>{save();location.replace(location.pathname+'?s='+y+location.hash)}}}
 if(!AG.geriGel()&&AG.gelenKod)$('onlb').click();
 /* iPhone büyütme ayarını dinlemez: hareketi durdur, yine de büyüdüyse eski haline getir */
 for(const t of['gesturestart','gesturechange','dblclick'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
-{let son=0;$('hud').addEventListener('touchend',e=>{const t=Date.now();if(t-son<400&&e.cancelable&&!e.target.closest('button,#istem'))e.preventDefault();son=t},{passive:false});$('game').addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false})}
+{let son=0;$('hud').addEventListener('touchend',e=>{const t=Date.now();if(t-son<400&&e.cancelable&&!e.target.closest('button,#istem,form'))e.preventDefault();son=t},{passive:false});$('game').addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false})}
 if(window.visualViewport){const v=visualViewport,m=document.querySelector('meta[name=viewport]'),ilk=m.content;let z;v.addEventListener('resize',()=>{clearTimeout(z);if(v.scale>1.02)z=setTimeout(()=>{m.content=ilk.replace('initial-scale=1','initial-scale=1.001');setTimeout(()=>m.content=ilk,60)},250)})}

@@ -124,8 +124,8 @@ function gorevKur(M,gunduz,asker=0,kusat=0,ort=0){
     el([[-10.6,-57.6,.35]]);if(zor>.3)el([[-1.4,-57.6,-.35]]);
     el([[9.5,-64.5],[16.5,-62.5],[9.5,-64.5],[-9.5,-62.6]],{wait:5});if(zor>.4)el([[17.6,-70,-.9]]);
     el([[-10,-27],[10,-27],[10,-20],[-10,-20]],{role:'kumandan',gorus:22+zor*6,hpMax:170+zor*140,out:{...M.elit,pelerin:M.kral.coat==='#17171d'?'#c5301e':M.kral.coat}});hukumdar(L,M,zor,el)}
-  const AX=ort&&ort.yan?1.9:-2.5;atKoy(L,S.gear.at,AX,KZ+66,Math.PI);
-  P.reset(AX,KZ+66,Math.PI);P.bin(L.at);
+  const AX=ort&&ort.yan%2?1.9:-2.5,AZ_=ort&&ort.yan>1?5.5:0;atKoy(L,S.gear.at,AX,KZ+66+AZ_,Math.PI);
+  P.reset(AX,KZ+66+AZ_,Math.PI);P.bin(L.at);
   if(S.kocbasi&&!gunduz&&!ort)kocbasiKoy(L,1.6,KZ+57);if(kusat)sancakKur(L);gorevKural(L,M,zor,gunduz);if((asker||kusat)&&!gunduz)birlikKur(L,Math.min(asker,S.asker),kusat?gonullu():0);UI.emirCiz();return L}
 
 /* ---- kancalı ip ---- */
