@@ -2,8 +2,8 @@
 const $=i=>document.getElementById(i),KEY='hafiye-1';
 let G_lock=()=>{};
 const S={maymuncuk:0,tuslar:{},sakin:false,isaret:true,ters:false,music:45,fx:60,anim:true,cone:true,rag:true,kan:true,hafif:false,parlak:50,sens:50,found:[],alias:'',look:null,akce:120,xp:0,lvl:1,puan:0,
-  bec:{can:0,dayan:0,guc:0,zipla:0,ok:0,kilic:0,demir:0,buyu:0},gear:{kilic:1,hancer:1,yay:1,zirh:0,at:1},kal:{kilic:0,hancer:0,zirh:0},oklar:12,kuburMax:20,kement:0,carik:0,
-  bag:8,inv:[],sandik:[],tarif:['can'],buyu:[],buyuSec:'',done:{},dukkan:[null,null,null,null],suc:[],hain:0,giyim:'',fov:25,saat:9,gun:1,soy:{},kisla:0,asker:0,cesetAraba:0,kocbasi:0,lagim:0,direk:0,nam:0,fetih:{},il:'',ilv:{},turn:0,ceset:{n:0,v:0},kaftan:'#157f86',ogren:{},son:0,online:true,duello:{k:0,y:0},tanidik:{}};
+  bec:{can:0,dayan:0,guc:0,zipla:0,ok:0,kilic:0,demir:0,buyu:0},gear:{kilic:1,hancer:1,yay:1,zirh:0,at:1,nacak:0,cekic:0},kal:{kilic:0,hancer:0,zirh:0},oklar:12,kuburMax:20,kement:0,carik:0,
+  bag:8,inv:[],sandik:[],tarif:['can'],buyu:[],buyuSec:'',done:{},dukkan:[null,null,null,null],suc:[],hain:0,giyim:'',fov:25,saat:9,gun:1,soy:{},kisla:0,asker:0,cesetAraba:0,kocbasi:0,lagim:0,direk:0,nam:0,fetih:{},il:'',ilv:{},turn:0,ceset:{n:0,v:0},kaftan:'#157f86',ogren:{},son:0,online:true,duello:{k:0,y:0},tanidik:{},dolap:[],katir:[],atOdun:0,yapi:[],kale:null,magara:{},kesif:''};
 const DEF=JSON.parse(JSON.stringify(S));
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 for(const k of['bec','gear','kal'])S[k]={...DEF[k],...S[k]};
@@ -35,6 +35,7 @@ const tick=()=>{if(S.music>0&&!document.hidden&&!G.L?.halay?.duy){if(tension){to
 const wake=()=>{if(ac){ac.state==='suspended'&&ac.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{ac=new A();mg=ac.createGain();fg=ac.createGain();mg.connect(ac.destination);fg.connect(ac.destination);noiseB=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noiseB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;vol();tick()}catch{ac=null}};
 addEventListener('pointerup',wake);addEventListener('keydown',wake);
 function sfx(n,g=1){if(!ac||!S.fx)return;({
+  kes:()=>{noise(0,.06,.8*g,700,1.1);tone(170,0,.1,.4*g,'square',80);noise(.03,.1,.25*g,2100,1)},devril:()=>{for(let i=0;i<7;i++)noise(i*.09,.12,.3*g,rand(300,900),1.2);noise(.55,.7,.5*g,260,.5);tone(180,0,.8,.12*g,'sawtooth',60)},
   tik:()=>pluck(H[4],fg),ac:()=>pluck(H[0],fg),iyi:()=>{pluck(H[2],fg);pluck(H[4],fg,.12);pluck(H[7],fg,.24)},seviye:()=>[0,2,4,7].forEach((i,t)=>pluck(H[i]*1.0,fg,t*.1,.7)),
   adim:()=>noise(0,.07,.16*g,240,.8),nal:()=>{noise(0,.05,.3*g,700,2);noise(.09,.05,.22*g,560,2)},savur:()=>noise(0,.16,.25,1500,.7),vur:()=>{noise(0,.12,.6,380,.8);tone(130,0,.12,.4,'sine',60)},celik:()=>{tone(2300,0,.25,.12,'triangle',1700);noise(0,.05,.4,3200,2)},ok:()=>noise(0,.13,.35,2100,1.5),
   kumas:()=>{for(let i=0;i<3;i++)noise(i*.13,.16,.17*g,rand(900,1900),.6)},kanca:()=>{tone(1650,0,.3,.16*g,'triangle',1500);tone(2480,.02,.2,.1*g,'triangle');noise(0,.05,.3*g,2800,3)},ip:()=>noise(0,.22,.14*g,620,1.5),saman:()=>{for(let i=0;i<5;i++)noise(i*.05,.14,.2*g,rand(1800,3600),.8)},him:()=>{tone(150,0,.13,.2*g,'sawtooth',128);tone(120,.17,.24,.2*g,'sawtooth',172)},
@@ -51,7 +52,7 @@ function sfxYer(n,x,z,men=18,g=1){if(!ac||!S.fx)return;const dx=x-P.p.x,dz=z-P.p
 const K={},IN={mx:0,my:0,lx:0,ly:0,atk:false,atkHit:false,block:false,run:false,jump:false,crouch:false,use:false,locked:false,touch:matchMedia('(pointer:coarse)').matches};
 const inGame=()=>G.play&&!UI.busy();
 /* Kısayollar, eski kayıtlarla uyumlu bir eşleme tablosunda tutulur. */
-const tuslar={KeyW:'İleri',KeyS:'Geri',KeyA:'Sola',KeyD:'Sağa',KeyE:'Etkileşim',Space:'Zıpla',KeyC:'Eğil',ShiftLeft:'Koş',KeyI:'Çanta',KeyV:'Kamera',KeyH:'Can iksiri',KeyG:'Sis şişesi',KeyQ:'Büyü',KeyK:'Beceriler',KeyT:'Tarifler',KeyX:'Kazma',KeyR:'Destek direği',KeyB:'Önceki silah',KeyM:'İşaretler',KeyJ:'Arkadaşına ışınlan'};
+const tuslar={KeyW:'İleri',KeyS:'Geri',KeyA:'Sola',KeyD:'Sağa',KeyE:'Etkileşim',Space:'Zıpla',KeyC:'Eğil',ShiftLeft:'Koş',KeyI:'Çanta',KeyV:'Kamera',KeyH:'Can iksiri',KeyG:'Sis şişesi',KeyQ:'Büyü',KeyK:'Beceriler',KeyT:'Tarifler',KeyX:'Kazma',KeyR:'Destek direği',KeyB:'Önceki silah',KeyM:'İşaretler',KeyJ:'Arkadaşına ışınlan',KeyN:'Dünya haritası'};
 const tusAd=k=>({ShiftLeft:'Sol Shift',Space:'Boşluk',ShiftRight:'Sağ Shift',Tab:'Tab'}[k]||k.replace('Key',''));
 const tusKod=k=>S.tuslar?.[k]||k,tusYazi=k=>tusAd(tusKod(k));
 const islev=c=>Object.keys(tuslar).find(k=>tusKod(k)===c)||(!tuslar[c]?c:'');
@@ -62,7 +63,7 @@ function durGirdi(){
  for(const b of document.querySelectorAll('#tus .on'))b.classList.remove('on')
 }
 function oncekiSilah(){
- if(!P.sonW||P.sonW==='kement'&&!S.kement||P.sonW==='kazma'&&!S.lagim)return P.sec('el');
+ if(!P.sonW||!silahVar(P.sonW)||P.sonW==='kazma'&&!S.lagim)return P.sec('el');
  P.sec(P.sonW)
 }
 function isaretDegistir(){S.isaret=!S.isaret;save();$('isaret').hidden=!S.isaret}
@@ -100,15 +101,15 @@ addEventListener('keydown',e=>{
  if(G.L?.halay?.biz&&!['KeyE','KeyF','Space','Escape','KeyP','Enter'].includes(c)){e.preventDefault();return}
  if(['Space','Tab','Enter','NumpadEnter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(c))e.preventDefault();
  if(!c||K[c]||e.repeat)return;K[c]=1;
- const n={Space:()=>IN.jump=true,KeyE:()=>IN.use=true,KeyF:()=>IN.use=true,KeyC:()=>IN.crouch=!IN.crouch,ControlLeft:()=>IN.crouch=!IN.crouch,KeyV:()=>G.kamera(),KeyQ:()=>P.buyu(),KeyO:()=>!S.online||G.L?.mod==='duello'?0:UI.online(),KeyI:()=>UI.canta(),Tab:()=>UI.canta(),KeyK:()=>UI.beceri(),KeyT:()=>UI.tarif(),KeyH:()=>P.icIksir(),KeyG:()=>P.sisAt(),KeyB:oncekiSilah,KeyM:isaretDegistir,KeyJ:()=>AG.acik()?AG.isinlan():0,Enter:()=>UI.yaz(),NumpadEnter:()=>UI.yaz(),Escape:()=>UI.duraklat(),KeyP:()=>UI.duraklat()}[c];n&&n();
- if(/^Digit[1-5]$/.test(c))P.sec(SILAH[+c[5]-1]);
+ const n={Space:()=>IN.jump=true,KeyE:()=>IN.use=true,KeyF:()=>IN.use=true,KeyC:()=>IN.crouch=!IN.crouch,ControlLeft:()=>IN.crouch=!IN.crouch,KeyV:()=>G.kamera(),KeyQ:()=>P.buyu(),KeyO:()=>!S.online||G.L?.mod==='duello'?0:UI.online(),KeyI:()=>UI.canta(),Tab:()=>UI.canta(),KeyK:()=>UI.beceri(),KeyT:()=>UI.tarif(),KeyH:()=>P.icIksir(),KeyG:()=>P.sisAt(),KeyB:oncekiSilah,KeyN:()=>UI.dunya(),KeyM:isaretDegistir,KeyJ:()=>AG.acik()?AG.isinlan():0,Enter:()=>UI.yaz(),NumpadEnter:()=>UI.yaz(),Escape:()=>UI.duraklat(),KeyP:()=>UI.duraklat()}[c];n&&n();
+ if(/^Digit[1-5]$/.test(c))P.sec(SILAH[+c[5]-1]);else if(/^Digit[67]$/.test(c)&&silahVar(SILAH[+c[5]-1]))P.sec(P.w===SILAH[+c[5]-1]?'el':SILAH[+c[5]-1]);
  if(c==='KeyX'&&S.lagim)P.sec(P.w==='kazma'?'el':'kazma');
  if(c==='KeyR'&&G.L?.yer)yerDestek();
  if(/^Digit[06789]$/.test(c))emirVer(Object.keys(EMIR)[c==='Digit0'?4:+c[5]-6])
 });
 addEventListener('keyup',e=>{K[islev(e.code)]=0});
 addEventListener('blur',()=>{durGirdi();IN.run=false});
-const SILAH=['el','hancer','kilic','yay','kement'],SILAHAD={el:'Boş el',hancer:'Hançer',kilic:'Kılıç',yay:'Yay',kement:'İpek kement',kazma:'Kazma',kurek:'Kürek'};
+const SILAH=['el','hancer','kilic','yay','kement','nacak','cekic'],SILAHAD={nacak:'Balta',cekic:'Çekiç',el:'Boş el',hancer:'Hançer',kilic:'Kılıç',yay:'Yay',kement:'İpek kement',kazma:'Kazma',kurek:'Kürek'};
 {
   const c=$('game');let drag=null,red=false;document.addEventListener('pointerlockerror',()=>red=true);
   const lock=()=>{if(IN.touch)return;try{const r=c.requestPointerLock();r?.catch?.(()=>red=true)}catch{red=true}};G_lock=lock;
@@ -120,7 +121,7 @@ const SILAH=['el','hancer','kilic','yay','kement'],SILAHAD={el:'Boş el',hancer:
   const up=e=>{if(e.pointerId===drag)drag=null;if(e.pointerType!=='touch'){if(e.button===0)IN.atk=false;if(e.button===2)IN.block=false}};
   addEventListener('pointerup',up);addEventListener('pointercancel',up);
   let teker=-100;
-  c.addEventListener('wheel',e=>{if(!inGame()||G.L?.yer||!e.deltaY||e.ctrlKey||e.timeStamp-teker<122)return;teker=e.timeStamp;const l=SILAH.filter(x=>x!=='kement'||S.kement),i=l.indexOf(P.w);P.sec(l[(i+(e.deltaY>0?1:-1)+l.length)%l.length])},{passive:true});
+  c.addEventListener('wheel',e=>{if(!inGame()||G.L?.yer||!e.deltaY||e.ctrlKey||e.timeStamp-teker<122)return;teker=e.timeStamp;const l=SILAH.filter(silahVar),i=l.indexOf(P.w);P.sec(l[(i+(e.deltaY>0?1:-1)+l.length)%l.length])},{passive:true});
   document.addEventListener('pointerlockchange',()=>{const was=IN.locked;IN.locked=document.pointerLockElement===c;if(was&&!IN.locked&&inGame()&&$('yazi').hidden)UI.duraklat()});
   // dokunmatik kol
   const J=$('joy'),n=$('nub');let id=null;

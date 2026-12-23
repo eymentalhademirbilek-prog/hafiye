@@ -10,10 +10,10 @@ const ORT={
   L:null,rng:null,
   /* ---- ortak rastgelelik ---- */
   tohum(n){let a=n>>>0;this.rng=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},
-  kur(M,o){const m=Math.random;this.tohum(o.seed);Math.random=()=>this.rng();let L;try{L=gorevKur(M,false,0,0,o)}finally{Math.random=m;this.rng=null}this.basla(L,o);return L},
+  kur(M,o){const m=Math.random;this.tohum(o.seed);Math.random=()=>this.rng();let L;try{L=M.magara?magaraKur(M,0,o):gorevKur(M,false,0,0,o)}finally{Math.random=m;this.rng=null}this.basla(L,o);return L},
   girGrup(M,k,i,l,yan){
     const ark=l.map((p,n)=>({E:AG.es.get(p),yan:n})).filter(a=>a.yan!==yan&&a.E);UI.kapa();if(G.studio)panelKapa();if(P.kap)KAP.bitir();if(G.L?.halay?.biz)G.L.halay.birak();if(P.ride)P.in();AG.yolla({c:null});
-    yukle(`${M.sehir}, ${this.adlar(ark)} ile birlikte`,()=>{this.kur(M,{ark,yan,i,seed:k})})},
+    yukle(`${M.magara?'Mağaraya giriyorsunuz':M.sehir}, ${this.adlar(ark)} ile birlikte`,()=>{this.kur(M,{ark,yan,i,seed:k})})},
   adlar(l){const a=l.map(x=>x.E.ad);return a.length<2?a[0]||'':a.slice(0,-1).join(', ')+' ve '+a[a.length-1]},
   /* hâlâ görevde olanlar; E verilirse onun defteri */
   var_:q=>q.ark.filter(a=>!a.yok),
@@ -45,7 +45,7 @@ const ORT={
     const L=this.L,q=L.ort;if(g.tutsak&&!g.uzT)return this.al(g);if(g.bf.length)this.bagla(g.bf,g,dt,AG.oda?.yavas?.()?430:GECIK2);else g.v=0;
     if(g.atkT>0&&(g.atkT+=dt*1.9)>=1)g.atkT=0;if(g.uyku>0)g.uyku=Math.max(g.uyku,3);
     if((g.tk-=dt)>0)return;g.tk=.22;const uy=g.uyku>0,s=g.kor||uy||P.dead?0:g.gor();if(s&&(g.sus>.12||g.state==='saldir'))g.gorduT=G.t;g.dist=Math.hypot(P.p.x-g.p.x,P.p.z-g.p.z);
-    if(g.uzT||G.t-(g.clT||-9)<.9)return;const a=g.dist,b=this.uzak(g),n=performance.now()-g.son_;
+    if(g.uzT||g.gizli||G.t-(g.clT||-9)<.9||g===L.reis&&L.mgD!==undefined&&L.mgD!==q.yan&&!q.yok)return;const a=g.dist,b=this.uzak(g),n=performance.now()-g.son_;
     if(q.yok||n>2600||s&&!g.uzS||!g.uzS&&!P.dead&&a<45&&a<b*.72-1.5)this.al(g)},
   /* ---- giden paket ---- */
   paket(L){
@@ -84,7 +84,7 @@ const ORT={
   uz(L,f){const o=L.uzOl;L.uzOl=1;try{f()}finally{L.uzOl=o}},
   isle(L,q,A,t,a){
     const E=A.E;    for(const i of[0,1])if(a[i]&&typeof a[i]==='object')a[i]=0;const no=Number.isInteger(a[0])&&a[0]>=0?a[0]:-1,S_=AG.sayi,X=i=>S_(a[i],-125,125),Z=i=>S_(a[i],-150,330),ad=E.ad;
-    if(t==='z'){L.zehirli=['zehir1','zehir2','zehir3'].includes(a[0])?a[0]:0;UI.toast(L.zehirli?`${ad} yemeğe zehir kattı`:'Çeşnicibaşı zehri tanıdı')}
+    if(t==='mgs'||t==='mgk')return L.mgIs?.(t,a,A);if(t==='z'){L.zehirli=['zehir1','zehir2','zehir3'].includes(a[0])?a[0]:0;UI.toast(L.zehirli?`${ad} yemeğe zehir kattı`:'Çeşnicibaşı zehri tanıdı')}
     else if(t==='av')L.avDusur(1);else if(t==='ey'){L.ey=1;UI.toast(`${ad} eyerin kolanını kesti`)}
     else if(t==='fi'){L.ficiKoy(X(0),S_(a[1],-.5,9),Z(2));UI.toast(`${ad} barut fıçısını yerleştirdi`)}
     else if(t==='fa'){const f=(L.ficiler||[]).filter(f=>f.ad).sort((u,v)=>Math.hypot(u.x-X(0),u.z-Z(1))-Math.hypot(v.x-X(0),v.z-Z(1)))[0];if(f){f.yak(1);UI.toast(`${ad} fitili ateşledi, uzaklaş!`)}}
@@ -126,28 +126,29 @@ const ORT={
     if(P.dead&&!q.bitis){q.dus-=dt;if(!this.ayakta(q)&&q.dus>2.2)q.dus=2.2;if(q.dus<=0){q.bitis=1;q.olum()}}},
   /* beni kaldırabilecek biri var mı */
   ayakta(q){return this.var_(q).some(a=>a.geldi&&!a.bayat&&!(a.eDus>0))},
-  dustum(L){const q=L.ort;P.climb=null;P.eylem=null;P.hidden=null;P.draw=P.atk=0;if(P.yuk)L.yukBirak();else if(P.carry)L.tasi?.(0);P.p.y=floorY(L,P.p);if(!this.ayakta(q)){q.bitis=1;return q.olum()}q.dus=DUSME[Math.min(q.dusN++,3)];UI.kart('Yaralandın',`Arkadaşın ${q.dus} saniye içinde yanına gelirse seni kaldırır`)},
+  dustum(L){const q=L.ort;if(L.reisDuello?.())return L.duelloYenil();P.climb=null;P.eylem=null;P.hidden=null;P.draw=P.atk=0;if(P.yuk)L.yukBirak();else if(P.carry)L.tasi?.(0);P.p.y=floorY(L,P.p);if(!this.ayakta(q)){q.bitis=1;return q.olum()}q.dus=DUSME[Math.min(q.dusN++,3)];UI.kart('Yaralandın',`Arkadaşın ${q.dus} saniye içinde yanına gelirse seni kaldırır`)},
   /* herkes atında ve peşinizde kimse yoksa birlikte kaçarsınız */
   hazir(L){return this.var_(L.ort).every(a=>a.bayat||!a.geldi||!!a.E.buf[a.E.buf.length-1]?.at)},
   /* A: çıkan arkadaşın defteri. Verilmezse hepsi */
   ayrildi(b,A){const L=this.L,q=L.ort;if(!A){for(const a of this.var_(q))this.ayrildi(b,a);return}if(A.yok)return;const E=A.E;A.yok=1;A.eDus=0;const s=E.buf[E.buf.length-1],v=this.var_(q);if(!v.length)q.yok=1;
     for(const g of q.baz){if(!g.dead){if(g.ayna&&g.sh===A.yan)this.al(g)}else if(g.tas&&g.tasE===A){g.tas=0;g.tasE=null;g.sakli=0;g.bulundu=0;if(s)g.p.set(s.x,0,s.z);g.p.y=floorY(L,g.p);g.cuval.position.copy(g.p);g.cuval.visible=true}}
     if(b===1&&L.esir&&!L.oldu)L.esirAtta=1;else if(q.esirE===A&&!L.oldu&&L.esir){L.esirAtta=0;q.esirE=0;const g=L.esir;g.sakli=0;g.p.set(s?.x??0,0,s?.z??KZ+20);g.p.y=floorY(L,g.p);g.cuval.position.copy(g.p);g.cuval.visible=true}
-    for(const k of A.at.values())if(!k.dead)this.atliSil(L,k);A.at.clear();AG.sil(E);this.temizle(q);const son=v.length?`Kalan: ${this.adlar(v)}`:'Göreve yalnız devam ediyorsun';UI.toast(b===1?`${E.ad} kurtuldu. ${v.length?son:'Sıra sende'}`:b===2?`${E.ad} yakalandı. ${v.length?son:'Artık yalnızsın'}`:`${E.ad} ayrıldı. ${son}`,6)},
+    for(const k of A.at.values())if(!k.dead)this.atliSil(L,k);A.at.clear();AG.sil(E);this.temizle(q);L.mgAyrildi?.(A.yan);const son=v.length?`Kalan: ${this.adlar(v)}`:'Göreve yalnız devam ediyorsun';UI.toast(b===1?`${E.ad} kurtuldu. ${v.length?son:'Sıra sende'}`:b===2?`${E.ad} yakalandı. ${v.length?son:'Artık yalnızsın'}`:`${E.ad} ayrıldı. ${son}`,6)},
   /* yarım saniyede bir: gelmeyen ya da çıkan arkadaş */
   bak(){const L=this.L;if(!L)return;const q=L.ort;if(G.L!==L){this.birak();return}if(L.bitti)return;
     if(Date.now()-q.bas>46e3&&AG.pr.gd)AG.yolla({gd:null,gr:null});
     for(const A of this.var_(q)){const E=A.E;if(!A.geldi){if(Date.now()-q.bas>45e3)this.ayrildi(3,A);continue}if(E.gitti&&Date.now()-E.gitti>20e3||E.y!=='gorev'&&!E.gitti||E.ham?.c&&E.ham.c.i!==q.i)this.ayrildi(E.ham?.c?.i===q.i&&E.ham.c.b||3,A)}},
   birak(){const L=this.L;if(!L)return;this.L=null;AG.yolla({gd:null,gr:null,c:{i:L.ort.i,b:L.ort.sonuc||(L.bitti?2:3)}})},
   /* ---- davet ---- */
-  acikMi:M=>{const i=BOLUM.indexOf(M);return i===0||!!S.done[BOLUM[i-1].id]},
+  acikMi:M=>{if(M.magara)return true;const i=BOLUM.indexOf(M);return i===0||!!S.done[BOLUM[i-1].id]},
   EN:3,
+  bolum:id=>BOLUM.find(b=>b.id===id)||MAG.bolum(id),
   davet(E,M){UI.kapa();AG.grupDavet([E],M,Math.floor(Math.random()*1e9))},
   bolumSec(E){AG.pen=0;const l=BOLUM.filter(this.acikMi),A={};l.forEach((M,i)=>A['m'+i]=()=>this.kimlerle(M,E));UI.ac(E?`${E.ad} ile sefer`:'Birlikte sefer',`<p>Aynı kaleye aynı anda, en çok ${this.EN+1} kişi girersiniz. Hükümdarı hanginiz indirirse indirsin, görev hepinize yazılır.</p><div class="sec">${l.map((M,i)=>`<button data-a="m${i}" class="${S.done[M.id]?'':'go'}">${M.sehir}, ${M.yil}</button>`).join('')}</div>${AG.geriD()}`,{...A,geri:()=>UI.online()},!UI.menude)},
   uygun(){return AG.acik()?AG.canlar().filter(E=>['sehir','lobi','arena'].includes(E.y)&&E.ham?.w===AG.SURUM):[]},
   /* tek arkadaş varsa doğrudan çağır, çoksa kimlerin geleceğini seçtir */
   kimlerle(M,E){const c=this.uygun();if(c.length<2)return c.length?this.davet(c[0],M):UI.toast(E&&E.ham?.w!==AG.SURUM?`${E.ad} eski sürümde. Sayfasını yenilesin`:'Şu an gelebilecek arkadaşın yok',5);
     UI.ac(`${M.sehir} seferi`,`<p>Kimlerle gideceksin? En çok ${this.EN} arkadaş seçebilirsin.</p><div class="kisiler">${c.map((q,i)=>`<label class="set"><span>${esc(q.ad)}</span><input type="checkbox" id="ks${i}" ${i<this.EN?'checked':''}></label>`).join('')}</div><div class="sec"><button class="go" data-a="k">Hepsini çağır</button><button data-a="g">Geri</button></div>`,{
-      k:()=>{const l=c.filter((q,i)=>$('ks'+i).checked);if(!l.length)return UI.toast('En az bir arkadaş seç');if(l.length>this.EN)return UI.toast(`En çok ${this.EN} arkadaş seçebilirsin`);UI.kapa();AG.grupDavet(l,M,Math.floor(Math.random()*1e9))},g:()=>this.bolumSec(E)},false)},
+      k:()=>{const l=c.filter((q,i)=>$('ks'+i).checked);if(!l.length)return UI.toast('En az bir arkadaş seç');if(l.length>this.EN)return UI.toast(`En çok ${this.EN} arkadaş seçebilirsin`);UI.kapa();AG.grupDavet(l,M,Math.floor(Math.random()*1e9))},g:()=>M.magara?UI.kapa():this.bolumSec(E)},false)},
   kimle(M){const geri=()=>{UI.kapa();if(!G.L)return UI.online();UI.harita(true)};if(!this.uygun().length)return UI.ac('Arkadaşınla sız',`<p>${AG.acik()?'Şu an şehirde arkadaşın yok. Oyunu açıp şehre çıkınca burada görünür.':'Bağlantı yok. Ana menüden “Online oyna”ya basıp bağlan.'}</p><div class="sec"><button data-a="g">Seferlere dön</button></div>`,{g:geri},false);this.kimlerle(M)}
 };

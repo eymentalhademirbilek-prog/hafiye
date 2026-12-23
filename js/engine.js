@@ -68,11 +68,11 @@ const floorY=(L,p,step=.5)=>{let y=L.h(p.x,p.z);yakinCol(L,p.x-.2,p.x+.2,p.z-.2,
 
 /* ---- oyuncu ---- */
 const P={p:new THREE.Vector3(),vy:0,yaw:0,pitch:0,hp:100,st:100,w:'el',atk:0,draw:0,ride:null,climb:null,hidden:null,kilik:null,carry:0,buffs:{},buyuT:0,shake:0,stepT:0,
-  outfit(){if(this.kap)return hamamOut(S.look);if(this.kilik)return this.kilik;const z=S.gear.zirh;if(S.giyim==='casus')return{...CASUS,...(z>=2?{pul:'#46536a'}:{}),...(z>=3?{zirh:'#39455c',zirh2:'#5a3420'}:{})};const o={coat:S.kaftan,coat2:altin,nokta:'#f6f9fb',pants:'#24304f',boots:kahve,belt:'#c5301e',hat:'sarik',hatC:ak,hatC2:'#dfe9ec',pece:'#8e2115',pelerin:G.L?.tip==='gorev'?'#0d1f57':0};if(z===1)Object.assign(o,{zirh:'#7a4a24',zirh2:'#4a2c16'});if(z===2)o.pul='#9fb0b9';if(z===3)Object.assign(o,{zirh:'#aab5bb'});if(z===4)Object.assign(o,{zirh:'#cfd8dc',pul:'#b9c4ca',hat:'migfer',hatC:'#cfd8dc',hatC2:'#c5301e',kolluk:'#aab5bb'});return o},
+  outfit(){if(this.kap)return hamamOut(S.look);if(this.kilik)return this.kilik;const z=S.gear.zirh;if(KIYAFET[S.giyim])return{...KIYAFET[S.giyim].out,...(z===2?{pul:'#9fb0b9'}:{}),...(z>=3?{zirh:'#aab5bb',zirh2:'#5a3420'}:z===1?{zirh:'#7a4a24',zirh2:'#4a2c16'}:{})};if(S.giyim==='casus')return{...CASUS,...(z>=2?{pul:'#46536a'}:{}),...(z>=3?{zirh:'#39455c',zirh2:'#5a3420'}:{})};const o={coat:S.kaftan,coat2:altin,nokta:'#f6f9fb',pants:'#24304f',boots:kahve,belt:'#c5301e',hat:'sarik',hatC:ak,hatC2:'#dfe9ec',pece:'#8e2115',pelerin:G.L?.tip==='gorev'?'#0d1f57':0};if(z===1)Object.assign(o,{zirh:'#7a4a24',zirh2:'#4a2c16'});if(z===2)o.pul='#9fb0b9';if(z===3)Object.assign(o,{zirh:'#aab5bb'});if(z===4)Object.assign(o,{zirh:'#cfd8dc',pul:'#b9c4ca',hat:'migfer',hatC:'#cfd8dc',hatC2:'#c5301e',kolluk:'#aab5bb'});return o},
   build(){if(this.h)this.h.root.parent?.remove(this.h.root);this.h=human(S.look,{...this.outfit(),oyuncu:true});this.h.root.add(this.bl=blob());G.L.scene.add(this.h.root);this.sec(this.w,true)},
-  sec(w,force){if(G.L?.halay?.biz&&!force)return;if(this.it&&!force)return;if(this.kap&&!force)return UI.toast('Suda silah çekilmez');if(w==='kement'&&!S.kement)return UI.toast('İpek kementi dericiden alabilirsin');if(this.w===w&&!force)return;if(this.carry&&!force&&w!=='el'){if(!this.yuk)return UI.toast('Elinde fıçı var');G.L.yukBirak()}if(this.eylem&&!force)return;if(!force&&this.w!=='kurek')this.sonW=this.w;this.w=w;if(this.h){this.h.tip=w;this.h.oyuncu=true}this.draw=0;this.atk=0;const t=S.gear[w]||1;if(this.h){this.h.setW(null);this.h.setL(null);if(w==='yay')this.h.setL((m=>(m.rotation.x=Math.PI/2,m.rotation.z=0,m))(weapon(w,t)));else if(w!=='el')this.h.setW(weapon(w,t))}
+  sec(w,force){if(G.L?.halay?.biz&&!force)return;if(this.it&&!force)return;if(this.kap&&!force)return UI.toast('Suda silah çekilmez');if(this.taht)return;if(!force&&!silahVar(w)&&w!=='kement'&&(w==='nacak'||w==='cekic'))return;if(w==='kement'&&!S.kement)return UI.toast('İpek kementi dericiden alabilirsin');if(this.w===w&&!force)return;if(this.carry&&!force&&w!=='el'){if(!this.yuk)return UI.toast(this.odun?'Sırtında odun var, önce bırak':'Elinde fıçı var');G.L.yukBirak()}if(this.eylem&&!force)return;if(!force&&this.w!=='kurek')this.sonW=this.w;this.w=w;if(this.h){this.h.tip=w;this.h.oyuncu=true}this.draw=0;this.atk=0;const t=S.gear[w]||1;if(this.h){this.h.setW(null);this.h.setL(null);if(w==='yay')this.h.setL((m=>(m.rotation.x=Math.PI/2,m.rotation.z=0,m))(weapon(w,t)));else if(w!=='el')this.h.setW(weapon(w,t))}
     if(this.vm){vmS.remove(this.vm);this.vm.traverse(o=>{if(o.geometry&&o.material===MAT)o.geometry.dispose()})}this.vm=viewModel(S.look||DEFLOOK,this.outfit(),w,t);vmS.add(this.vm);this.vmIn=1;UI.hud();if(!force)sfx('tik')},
-  reset(x,z,yaw=0,y=0){this.p.set(x,y,z);this.yaw=this.byaw=yaw;this.ce=null;this.ct=1;this.top=y;this.bounce=this.bounceV=this.shake=this.kg=0;this.vx=this.vz=0;this.pitch=-.13;this.vy=0;this.hp=maxHp();this.st=maxSt();this.ride=this.climb=this.hidden=this.kilik=this.it=this.kap=null;UI.yerCiz();this.carry=0;this.yuk=this.eylem=null;this.ses=this.inis=0;this.sucT=0;this.buffs={};this.dead=false;this.olu=0;this.atk=0;IN.crouch=IN.run=false;this.zemin=true;this.sp=0;this.build()},
+  reset(x,z,yaw=0,y=0){this.p.set(x,y,z);this.yaw=this.byaw=yaw;this.ce=null;this.ct=1;this.top=y;this.bounce=this.bounceV=this.shake=this.kg=0;this.vx=this.vz=0;this.pitch=-.13;this.vy=0;this.hp=maxHp();this.st=maxSt();this.ride=this.climb=this.hidden=this.kilik=this.it=this.kap=this.taht=null;this.odun=0;if((this.w==='nacak'||this.w==='cekic')&&!silahVar(this.w))this.w='el';UI.yerCiz();this.carry=0;this.yuk=this.eylem=null;this.ses=this.inis=0;this.sucT=0;this.buffs={};this.dead=false;this.olu=0;this.atk=0;IN.crouch=IN.run=false;this.zemin=true;this.sp=0;this.build()},
   fwd(v){const c=Math.cos(this.pitch);return v.set(Math.sin(this.yaw)*c,Math.sin(this.pitch),Math.cos(this.yaw)*c)},
   eyeY(){return this.p.y+(this.ride?2.45:this.kap?this.kap.t<1?1.62:1.18:IN.crouch||this.egik()?1.05:1.62)*(S.look?.boy||1)},
   egik(){return IN.crouch||!!this.eylem&&['sar','ac'].includes(this.eylem.ad)},
@@ -86,7 +86,7 @@ const P={p:new THREE.Vector3(),vy:0,yaw:0,pitch:0,hp:100,st:100,w:'el',atk:0,dra
   giy(){if(this.kap)return UI.toast('Önce kaplıcadan çık');const on=S.giyim==='casus';if(this.kilik)return UI.toast('Önce kılığını çıkarman gerek');if(this.ride)return UI.toast('Önce attan in');if(this.carry)return UI.toast('Elin dolu');if(on&&S.inv.length>=S.bag)return UI.toast('Çantanda yer yok');
     this.yap('giy',1.5,{an:[[.05,()=>sfx('kumas')],[.5,()=>{if(on){S.giyim='';ekle('casus')}else{if(!cikar('casus'))return;S.giyim='casus'}save();const w=this.w;this.build();this.sec(w,true);if(G.studio===null)portre();sfx('kumas')}]],son:()=>UI.toast(on?'Kaftanını giydin':'Casus kıyafetini giydin. Gölgede daha zor görünürsün',4)})},
   gorunur(){return !(G.L?.yer||this.hidden||this.dead||this.buffs.perde>0)},
-  hurt(d,from){if(this.dead||G.L.bitti||G.L.yer||G.L.ort?.koru>0)return;if(this.it)d*=.45;if(this.eylem?.kes){const e=this.eylem;this.eylem=null;e.kes()}if(IN.block&&this.st>8&&!this.ride&&(this.w==='kilic'||this.w==='hancer')&&from&&Math.abs(angDiff(Math.atan2(from.x-this.p.x,from.z-this.p.z),this.yaw))<1.2){this.st-=14;d*=.15;sfx('celik')}else sfx('vur');d*=1-GEAR.zirh[S.gear.zirh].d-S.kal.zirh*.02;this.hp-=d;this.shake=.25;UI.flash();if(this.hidden)this.cik();if(this.hp<=0){this.hp=0;this.dead=true;if(this.it)kocBirak();if(this.ride)this.in();G.L.onDeath?.()}},
+  hurt(d,from){if(this.dead||G.L.bitti||G.L.yer||G.L.ort?.koru>0)return;if(this.it)d*=.45;if(this.eylem?.kes){const e=this.eylem;this.eylem=null;e.kes()}if(IN.block&&this.st>8&&!this.ride&&(this.w==='kilic'||this.w==='hancer')&&from&&Math.abs(angDiff(Math.atan2(from.x-this.p.x,from.z-this.p.z),this.yaw))<1.2){this.st-=14;d*=.15;sfx('celik')}else sfx('vur');if(giyer('yeniceri'))d*=.88;d*=1-GEAR.zirh[S.gear.zirh].d-S.kal.zirh*.02;this.hp-=d;this.shake=.25;UI.flash();if(this.hidden)this.cik();if(this.hp<=0){this.hp=0;this.dead=true;if(this.it)kocBirak();if(this.taht)KALE.kalk();if(this.odun)ODUN.indir();if(this.ride)this.in();G.L.onDeath?.()}},
   buyu(){const b=S.buyuSec;if(!b)return UI.toast('Büyüyü önce büyücüden öğren');if(this.buyuT>0)return UI.toast(`Büyü ${Math.ceil(this.buyuT)} saniye sonra hazır`);const k=S.bec.buyu,L=G.L;
     if(b==='perde'){this.buffs.perde=6+k*1.2;UI.toast('Görünmezsin')}
     else if(b==='uyku'){const t=L.ppl.filter(g=>!g.dead&&!g.uyku&&g.role!=='ruler'&&this.aimAt(g,14+k,.93)).sort((a,c)=>a.dist-c.dist)[0];if(!t)return UI.toast('Bir muhafıza bak');if(t.ayna)ORT.al(t);t.uyku=18+k*4;t.state='patrol';t.sus=0;puff(t.p,'#9b8be0')}
@@ -104,7 +104,8 @@ const P={p:new THREE.Vector3(),vy:0,yaw:0,pitch:0,hp:100,st:100,w:'el',atk:0,dra
     const q=(.0009+S.sens*.00003);this.yaw-=IN.lx*q;this.pitch=clamp(this.pitch-IN.ly*q*(S.ters?-1:1),-1.35,1.25);IN.lx=IN.ly=0;
     if(this.dead){this.olu=Math.min(1,this.olu+dt*1.6);anim(this.h,{dead:this.olu,y:this.p.y},dt);return}
     let mx=IN.mx+(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),my=IN.my+(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0);const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
-    if(this.kap)return KAP.adim(dt,l);
+    if(this.kap)return KAP.adim(dt,l);if(this.taht)return KALE.tahtAdim(dt,l);
+    if(!L.savas&&this.hp<maxHp()&&giyer('dervis'))this.hp=Math.min(maxHp(),this.hp+dt*1.4);
     if(this.climb){const c=this.climb;c.t+=dt/(c.sure||2.4);this.p.lerpVectors(c.a,c.b,Math.min(1,c.t));if(c.t>=1){this.climb=null;this.p.add(c.son||_v.set(0,0,0));this.vy=0}anim(this.h,{climb:1,y:this.p.y},dt);this.h.root.position.x=this.p.x;this.h.root.position.z=this.p.z;this.h.root.rotation.y=c.yaw;this.h.root.visible=!G.fp;this.sp=0;return}
     if(this.eylem?.kilit?.acik){this.eylem=null;UI.toast('Kapı açıldı.')}
     if(this.eylem){const e=this.eylem,b=e.t;
@@ -113,9 +114,9 @@ const P={p:new THREE.Vector3(),vy:0,yaw:0,pitch:0,hp:100,st:100,w:'el',atk:0,dra
     if(this.hidden){if(l>.3||IN.jump)this.cik();mx=my=0}
     if(L.yer)return yerAdim(this,dt,mx,my);if(this.it)return kocSur(this,dt,mx,my);
     let run=(K.ShiftLeft||K.ShiftRight||IN.run)&&l>.3&&!IN.crouch,v;
-    if(this.ride){v=run&&this.st>1?GEAR.at[this.ride.tier].d:5}else{run=run&&this.st>1&&!this.carry&&my>-.2;v=IN.crouch?2.3:run?6.4:3.7;if(this.carry)v=IN.crouch?1.7:2.7;if(this.draw>0||IN.block)v*=.6}
+    if(this.ride){v=(run&&this.st>1?GEAR.at[this.ride.tier].d:5)*(giyer('akinci')?1.12:1)}else{run=run&&this.st>1&&!this.carry&&my>-.2;v=IN.crouch?2.3:run?6.4:3.7;if(this.carry)v=IN.crouch?1.7:2.7;if(this.draw>0||IN.block)v*=.6}
     if(this.buffs.hiz)v*=1.35;
-    if(run){this.st=Math.max(0,this.st-dt*(this.ride?5:12));if(this.st<=0)IN.run=false}else this.st=Math.min(maxSt(),this.st+dt*(IN.block?3:16));
+    if(run){this.st=Math.max(0,this.st-dt*(this.ride?giyer('akinci')?2.2:4.4:12));if(this.st<=0)IN.run=false}else this.st=Math.min(maxSt(),this.st+dt*(IN.block?3:16));
     const s=Math.sin(this.yaw),c=Math.cos(this.yaw),tx=(s*my-c*mx)*v,tz=(c*my+s*mx)*v,a=1-Math.exp(-dt*(this.ride?3:11));
     this.vx=lerp(this.vx||0,tx,a);this.vz=lerp(this.vz||0,tz,a);const sp=this.sp=Math.hypot(this.vx,this.vz),n=Math.max(1,Math.ceil(sp*dt/.3));
     for(let i=0;i<n;i++){this.p.x+=this.vx*dt/n;this.p.z+=this.vz*dt/n;push(L,this.p,this.ride?.75:.35,this.ride?3:1.6)}
@@ -129,11 +130,11 @@ const P={p:new THREE.Vector3(),vy:0,yaw:0,pitch:0,hp:100,st:100,w:'el',atk:0,dra
     if(this.atk>0){const b=this.atk;this.atk+=dt*(this.w==='el'?3:2.5);if(b<.4&&this.atk>=.4)this.vurus();if(this.atk>=1)this.atk=0}
     if(this.yuk&&IN.atkHit)G.L.yukBirak?.();
     if(!this.hidden&&!this.carry&&!this.eylem){
-      if(this.w==='yay'){if(IN.atk&&S.oklar>0){this.draw=Math.min(1,this.draw+dt*1.35)}else if(this.draw>0){if(this.draw>.35){this.okAt(this.draw)}this.draw=0}else if(IN.atkHit&&S.oklar<=0)UI.toast('Okun kalmadı')}
+      if(this.w==='yay'){if(IN.atk&&S.oklar>0){this.draw=Math.min(1,this.draw+dt*(giyer('avci')?1.8:1.35))}else if(this.draw>0){if(this.draw>.35){this.okAt(this.draw)}this.draw=0}else if(IN.atkHit&&S.oklar<=0)UI.toast('Okun kalmadı')}
       else if(IN.atkHit&&!this.atk&&!IN.block&&this.st>6){if(this.w==='kement')UI.toast('Kementi arkadan yaklaşınca kullan');else{if(this.w==='kilic')this.h.kesim=((this.h.kesim??-1)+1)%4;
         if(this.w==='el')this.h.sol=!this.h.sol;
         this.atk=.01;this.st-=this.w==='kilic'?9:6;sfx('savur')}}
-    }else if(IN.atkHit&&this.carry&&!this.yuk)UI.toast('Elinde fıçı var');
+    }else if(IN.atkHit&&this.carry&&!this.yuk)UI.toast(this.odun?'Sırtında odun var':'Elinde fıçı var');
     IN.atkHit=false;
     // gövde
     const H=this.h.root,mvYaw=sp>.4?Math.atan2(this.vx,this.vz):this.yaw,want=this.ride?(sp>.6?mvYaw:this.byaw??this.yaw):(this.draw>0||this.atk>0||IN.block||G.fp||this.eylem)?this.yaw:sp>.4?mvYaw:(this.byaw??this.yaw);
@@ -144,11 +145,12 @@ const P={p:new THREE.Vector3(),vy:0,yaw:0,pitch:0,hp:100,st:100,w:'el',atk:0,dra
     H.visible=!this.hidden&&!(G.fp);this.bl.position.y=.04-(this.ride?.62:0);
     this.icerde=!!L.evde||!!L.ic&&(L.ic(this.p)||!!L.kapali?.(this.p));
   },
-  hasar(){const w=GEAR[this.w]?.[S.gear[this.w]]?.d||9;return(w+(S.kal[this.w]||0)*3)*(1+S.bec.guc*.05+(this.w==='el'?0:S.bec.kilic*.07))},
+  hasar(){const w=GEAR[this.w]?.[S.gear[this.w]]?.d||9;return(w+(S.kal[this.w]||0)*3)*(1+S.bec.guc*.05+(this.w==='el'?0:S.bec.kilic*.07))*(this.w==='kilic'&&giyer('yeniceri')?1.1:1)},
   vurus(){const f=this.fwd(new THREE.Vector3());let hit=0;for(const g of G.L.ppl){if(g.dead)continue;const dx=g.p.x-this.p.x,dz=g.p.z-this.p.z,d=Math.hypot(dx,dz);if(d>(this.w==='kilic'?2.6:2)+(this.ride?.8:0)+(g.hn?.6:0)||Math.abs(g.p.y-this.p.y)>1.6||(dx*f.x+dz*f.z)/(d*Math.hypot(f.x,f.z)+.001)<.45)continue;
       const arka=this.w==='hancer'&&g.habersiz()&&Math.abs(angDiff(Math.atan2(dx,dz),g.yaw))<1.3;g.darbe={x:dx/(d||1),z:dz/(d||1),g:(VGUC[this.w]||2)*(this.ride?1.7:1),kesY:clamp(1.24+P.pitch*1.35,.38,1.77),h:g.p.y+1.25,t:G.t};g.hit(arka?999:this.hasar(),this.w);hit=1;break}
+    if(!hit&&G.L.aletVur)hit=G.L.aletVur(this.w,f)||0;
     if(hit){sfx('vur');if(this.w==='kilic')this.shake=Math.max(this.shake,.083)}this.gurle(hit?11:4)},
-  okAt(q){S.oklar--;save();const f=this.fwd(new THREE.Vector3()),o=new THREE.Vector3(this.p.x,this.eyeY()-.08,this.p.z);let hedef=cam.position.clone().addScaledVector(f,60);const t=ray(G.L,cam.position.x,cam.position.y,cam.position.z,hedef.x,hedef.y,hedef.z);if(t<1&&t>.06)hedef=cam.position.clone().addScaledVector(f,60*t);o.addScaledVector(f,.5);const v=hedef.sub(o).normalize().multiplyScalar(26+q*30);v.y+=.9;ok(o,v,true,GEAR.yay[S.gear.yay].d*(.45+q*.55)*(1+S.bec.ok*.1));sfx('ok');UI.hud()}
+  okAt(q){S.oklar--;save();const f=this.fwd(new THREE.Vector3()),o=new THREE.Vector3(this.p.x,this.eyeY()-.08,this.p.z);let hedef=cam.position.clone().addScaledVector(f,60);const t=ray(G.L,cam.position.x,cam.position.y,cam.position.z,hedef.x,hedef.y,hedef.z);if(t<1&&t>.06)hedef=cam.position.clone().addScaledVector(f,60*t);o.addScaledVector(f,.5);const v=hedef.sub(o).normalize().multiplyScalar(26+q*30);v.y+=.9;ok(o,v,true,GEAR.yay[S.gear.yay].d*(.45+q*.55)*(1+S.bec.ok*.1)*(giyer('avci')?1.2:1));sfx('ok');UI.hud()}
 };
 const okGeo=new Build().cyl('#d8b27a',0,0,0,.012,.012,.8,{rx:Math.PI/2,n:5}).cone('#cfd8dc',0,0,.43,.03,.1,{rx:Math.PI/2,n:4}).box('#e2432f',0,0,-.34,.09,.01,.14).box('#e2432f',0,0,-.34,.01,.09,.14).mesh();
 const topGeo=new Build().sph('#ffe9b8',0,0,0,.05,{n:6}).mesh(GLOW);

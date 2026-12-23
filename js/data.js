@@ -15,6 +15,8 @@ const GEAR={
   hancer:[null,{ad:'Kör hançer',f:0,d:14},{ad:'Çelik hançer',f:180,d:22},{ad:'Mücevherli hançer',f:700,d:32}],
   yay:[null,{ad:'Av yayı',f:0,d:34},{ad:'Savaş yayı',f:320,d:48},{ad:'Kemankeş yayı',f:1000,d:68}],
   zirh:[{ad:'Kumaş kaftan',f:0,d:0},{ad:'Deri zırh',f:200,d:.14},{ad:'Zincir zırh',f:560,d:.26},{ad:'Levha zırh',f:1200,d:.38},{ad:'Sipahi zırhı',f:2400,d:.5}],
+  nacak:[null,{ad:'Odun baltası',f:120,d:16},{ad:'Çelik balta',f:420,d:23},{ad:'Usta baltası',f:1100,d:31}],
+  cekic:[null,{ad:'Çekiç',f:140,d:12}],
   at:[null,{ad:'Doru at',f:0,d:9.5},{ad:'Kula at',f:420,d:11.5},{ad:'Yağız at',f:1000,d:13.5},{ad:'Kır Arap atı',f:2200,d:16}]};
 const CASUS={coat:'#1f2a44',coat2:'#33425f',pants:'#151b2b',boots:'#24170f',belt:'#7d1f18',hat:'kapson',hatC:'#18213a',hatC2:'#22304e',pece:'#0f1526',pelerin:'#141c32',kolluk:'#4a2c16',manset:'#2a1a10',hamail:'#5a3420',etek:.24};
 const BECERI={can:['Can','En yüksek canın artar'],dayan:['Dayanıklılık','Daha uzun koşar ve blok yaparsın'],guc:['Güç','Her vuruşun ağırlaşır'],zipla:['Zıplama','Daha yükseğe sıçrar, düşünce az incinirsin'],ok:['Okçuluk','Okların daha sert vurur'],kilic:['Tek elli kılıç','Kılıç ve hançer hasarı artar'],demir:['Demircilik','Daha üst kademe silah dövebilirsin'],buyu:['Büyücülük','Büyüler güçlenir, üst iksirler açılır']};

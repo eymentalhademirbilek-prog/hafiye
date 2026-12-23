@@ -8,7 +8,7 @@ const DBAHIS=[0,100,300,1000],ESIT_CAN=160,ESIT_VUR={el:8,hancer:15,kilic:20,yay
 const AG={
   oda:null,hal:'yok',ben:'',es:new Map,pr:{},d:null,L:null,gor:new Set,say:0,vn:0,sn:0,on:0,w:[],bek:0,sonP:'',sonT:0,
   /* ---- süzgeçler ---- */
-  SURUM:2,
+  SURUM:3,
   ad(x){return String(x??'').replace(/[^\p{L}\p{N} .'’-]/gu,'').trim().slice(0,18)||'Hafiye'},
   sayi(x,a,b,v=0){x=+x;return isFinite(x)?clamp(x,a,b):v},
   gorunum(g){
@@ -61,13 +61,13 @@ const AG={
       if(Array.isArray(p.e)){const n=say(p.e[0]);if(E.en!==null&&n!==E.en&&SOZ[p.e[1]]&&!this.sessiz.has(E.peer)){this.soyle(E,SOZ[p.e[1]]);this.kayda(E.ad,SOZ[p.e[1]])}E.en=n}else E.en??=0;
       if(Array.isArray(p.q)){const n=say(p.q[0]);if(E.qn!=null&&n!==E.qn&&(p.q[1]===this.ben||p.q[1]==='*')&&this.ayniYer(E))this.cagri(E);E.qn=n}else E.qn??=0;
       if(eskiY!==y&&G.play)this.hudYaz=1;
-      this.sohbetAl(E,p.m);
+      this.sohbetAl(E,p.m);DUN.duyuldu(E,p.ks);
       if(Array.isArray(p.f)){const n=say(p.f[0]);if(E.fn!==null&&n!==E.fn)this.okGel(E,p.f);E.fn=n}else E.fn??=0;
       if(E.by&&!E.benim){const T=S.tanidik;T[E.by]={...E.pf,t:Date.now()};const z=Object.keys(T);if(z.length>30)delete T[z.sort((a,b)=>T[a].t-T[b].t)[0]]}
       if(yeni||eskiY!==y&&eskiY==='menu')if(G.play&&S.online&&y!=='menu'&&!E.benim&&!(Date.now()-(E.hos||0)<6e4)){E.hos=Date.now();UI.toast(`${E.ad} oyuna girdi`,4)}}
     if(ORT.L)ORT.gel();this.pazarlik();this.duelloBak();const n=this.canlar().length;if(n!==this.say||this.hudYaz){this.say=n;this.hudYaz=0;UI.hud()}this.pencereYenile()},
   canlar(){return[...this.es.values()].filter(E=>!E.gitti)},
-  ornek(E,a,t){const s=this.sayi.bind(this),q={x:s(a[0],-400,400),y:s(a[1],-5,60),z:s(a[2],-400,600),yaw:s(a[3],-1e4,1e4),sp:s(a[4],0,20),fl:s(a[5],0,4095)|0,w:SILAH.includes(a[6])?a[6]:'el',kd:s(a[7],1,5,1)|0,at:s(a[8],0,4)|0,ger:s(a[9],0,1),s:s(a[10],0,1e9)|0},n=performance.now();
+  ornek(E,a,t){const s=this.sayi.bind(this),q={x:s(a[0],-1300,1300),y:s(a[1],-5,120),z:s(a[2],-400,2700),yaw:s(a[3],-1e4,1e4),sp:s(a[4],0,20),fl:s(a[5],0,4095)|0,w:SILAH.includes(a[6])?a[6]:'el',kd:s(a[7],1,5,1)|0,at:s(a[8],0,4)|0,ger:s(a[9],0,1),s:s(a[10],0,1e9)|0},n=performance.now();
     if(!isFinite(t))return;if(E.buf.length&&t<=E.buf[E.buf.length-1].t0)E.off=1e18,E.buf.length=0;E.off=Math.min(E.off===1e18?1e18:E.off+.6,n-t);q.t0=t;q.t=t+E.off;const b=E.buf[E.buf.length-1];if(b&&q.t-b.t>450)E.buf.push({...b,t0:t-60,t:q.t-60});E.buf.push(q);while(E.buf.length>14)E.buf.shift()},
   /* iki örnek arasını doldurur, paket gecikirse az biraz ileri götürür */
   oku(E){const B=E.buf,n=performance.now()-(this.oda?.yavas?.()?290:GECIK);if(!B.length)return null;let i=B.length-1;while(i>0&&B[i].t>n)i--;const a=B[i],b=B[i+1];if(!b){const u=clamp((n-a.t)/1000,0,.15),h=a.fl&8?-1:1,v=a.sp>.3?a.sp*u*h:0;return{...a,x:a.x+Math.sin(a.yaw)*v,z:a.z+Math.cos(a.yaw)*v}}
@@ -99,10 +99,10 @@ const AG={
   sozSil(k){const m=k.soz.m;k.h.root.remove(m);m.material.map?.dispose();m.material.dispose();k.soz=null},
   soyle(E,t){const k=E.k;if(!k||k.sil||k.L!==G.L)return;if(k.soz)this.sozSil(k);const m=label(t,{s:.72,bg:'#f6f9fb',fg:'#0d1f57'});m.position.y=k.duel?3.15:2.95;k.h.root.add(m);k.soz={m,t:4.5};if(t===SOZ[0])k.h.salute=1.6},
   soyleBen(i){this.yolla({e:[Date.now()%1e9,i]});if(!i&&P.h)P.h.salute=1.6;this.kayda('Sen',SOZ[i],1)},
-  okGel(E,f){if(!E.k||E.k.sil||E.k.L!==G.L||G.L.arrows.length>40)return;const s=this.sayi.bind(this),o=new THREE.Vector3(s(f[1],-400,400),s(f[2],-5,60),s(f[3],-400,600));if(o.distanceTo(E.k.p)>9)return;ok(o,new THREE.Vector3(s(f[4],-70,70),s(f[5],-70,70),s(f[6],-70,70)),false,0);G.L.arrows[G.L.arrows.length-1].gos=1;sfxYer('ok',o.x,o.z,30)},
+  okGel(E,f){if(!E.k||E.k.sil||E.k.L!==G.L||G.L.arrows.length>40)return;const s=this.sayi.bind(this),o=new THREE.Vector3(s(f[1],-1300,1300),s(f[2],-5,120),s(f[3],-400,2700));if(o.distanceTo(E.k.p)>9)return;ok(o,new THREE.Vector3(s(f[4],-70,70),s(f[5],-70,70),s(f[6],-70,70)),false,0);G.L.arrows[G.L.arrows.length-1].gos=1;sfxYer('ok',o.x,o.z,30)},
   /* ---- her kare ---- */
   adim(dt){
-    const L=G.L;if(this.L!==L){this.L=L;for(const E of this.es.values())if(E.k?.L!==L)E.k=null;if(L.tip==='sehir')this.sehreBagla(L);this.kimlik()}
+    const L=G.L;if(this.L!==L){this.L=L;for(const E of this.es.values())if(E.k?.L!==L)E.k=null;if(L.tip==='sehir')this.sehreBagla(L);this.kimlik();if(L.city)YAPI.yay()}
     this.yayin(dt);if(L.ort)ORT.adim(L,dt);if(!S.online)return;
     if(L.tip==='sehir'){let n=0;for(const E of this.es.values()){const var_=!E.gitti&&E.y==='sehir'&&E.il===(S.il||'')&&E.buf.length&&n<14;if(!var_){if(E.k)this.sil(E);continue}n++;if(E.k&&E.k.hm!==!!(E.buf[E.buf.length-1].fl&1024))this.sil(E);if(!E.k){const s=this.oku(E);this.suret(L,E,0,s.x,s.z,s.yaw)}E.k.update(dt)}}
     if(!P.dead&&!P.hidden&&!P.ride&&!P.climb&&!P.kap&&!L.halay?.biz)for(const E of this.es.values()){const k=E.k;if(!k||k.sil||k.dead||k.L!==L||!k.h.root.visible||Math.abs(k.p.y-P.p.y)>1.5)continue;const R=k.duel?1.05:.7,x=P.p.x-k.p.x,z=P.p.z-k.p.z,d=Math.hypot(x,z);if(d<R){const m=Math.min(R-d,dt*7),a=d>.02?Math.atan2(x,z):k.yaw;P.p.x+=Math.sin(a)*m;P.p.z+=Math.cos(a)*m;push(L,P.p,.35)}}
@@ -113,7 +113,7 @@ const AG={
   /* hikâye tek kişiliktir: bağlantı yalnız ana menüdeki Online bölümünde açılır. lobi, o bölümün ilk ekranıdır */
   geriD:()=>UI.menude?'<div class="row"><button data-a="geri">Geri</button></div>':'',
   musait(){const L=G.L;if(S.online&&S.look&&UI.menude)return !UI.kara&&!this.d&&!this.gd&&!this.gc&&(!!this.pen||!dlg.open);return S.online&&!!S.look&&G.play&&!UI.menude&&!UI.kara&&!G.studio&&!G.cine&&!this.d&&!this.gd&&!this.gc&&!P.eylem&&(!dlg.open||dlg.open&&this.sonuc)&&(L.tip==='sehir'&&!L.kovala&&!P.dead||L.mod==='duello'&&!!L.bitti)},
-  davet(E,b,q,x){if(x?.m)return this.grupDavet([E],BOLUM.find(b=>b.id===x.m),x.k);if(!this.acik())return UI.toast('Bağlantı yok');if(S.akce<b)return UI.toast('Akçen yetmiyor');if(E.gitti||!['sehir','arena','lobi'].includes(E.y))return UI.toast(`${E.ad} şu an gelemez`);
+  davet(E,b,q,x){if(x?.m)return this.grupDavet([E],ORT.bolum(x.m),x.k);if(!this.acik())return UI.toast('Bağlantı yok');if(S.akce<b)return UI.toast('Akçen yetmiyor');if(E.gitti||!['sehir','arena','lobi'].includes(E.y))return UI.toast(`${E.ad} şu an gelemez`);
     this.d={e:E.peer,i:Math.random().toString(36).slice(2,10),b,q:q?1:0,s:1,...x};this.dT=Date.now();this.yolla({d:{...this.d}});this.sonuc=0;
     UI.ac(x?'Görev daveti':'Düello daveti',`<p class="soz">${esc(E.ad)} adlı hafiyeye haber gitti. Cevabı bekleniyor.</p><div class="sec"><button data-a="v">Vazgeç</button></div>`,{v:()=>{UI.kapa();this.bekD=0;this.vazgec()}},false);this.bekD=1},
   vazgec(t){if(!this.d)return;const lb=UI.menude&&S.online,g=this.d.m&&!G.play&&!lb;this.d=null;this.yolla({d:null});if(this.bekD){this.bekD=0;UI.kapa()}if(g){if(!G.L)UI.online();else UI.harita(true)}if(lb)UI.online();if(t)UI.toast(t,4)},
@@ -136,22 +136,22 @@ const AG={
   grupDavet(l,M,k){if(!this.acik())return UI.toast('Bağlantı yok');l=l.filter(E=>!E.gitti&&['sehir','arena','lobi'].includes(E.y));if(!l.length||!M)return UI.toast('Arkadaşın şu an gelemez');
     this.gd={i:Math.random().toString(36).slice(2,10),m:M.id,k,l:l.map(E=>E.peer),t:Date.now()};this.gdJ='';this.yolla({gd:{i:this.gd.i,m:M.id,k,l:this.gd.l,s:1}});this.sonuc=0;this.grupBak()},
   grupVazgec(t){this.gd=null;this.yolla({gd:null});UI.kapa();if(UI.menude&&S.online)UI.online();if(t)UI.toast(t,4)},
-  grupBasla(){const d=this.gd,l=[this.ben,...d.l.filter(p=>this.grupCevap(p)===1)];this.gd=null;this.yolla({gd:{i:d.i,m:d.m,k:d.k,l,s:3}});ORT.girGrup(BOLUM.find(b=>b.id===d.m),d.k,d.i,l,0)},
+  grupBasla(){const d=this.gd,l=[this.ben,...d.l.filter(p=>this.grupCevap(p)===1)];this.gd=null;this.yolla({gd:{i:d.i,m:d.m,k:d.k,l,s:3}});ORT.girGrup(ORT.bolum(d.m),d.k,d.i,l,0)},
   grupCevap(p){const E=this.es.get(p),r=E?.ham?.gr;return !E||E.gitti&&Date.now()-E.gitti>4000?3:Array.isArray(r)&&r[0]===this.gd.i&&[0,1,2].includes(r[1])?r[1]:null},
   grupBak(){
     const d=this.gd,c=this.gc,simdi=Date.now();
     if(d){const h=d.l.map(p=>this.grupCevap(p)),g=h.filter(x=>x===1).length,b=h.filter(x=>x===null).length;
       if(!b||simdi-d.t>60e3)return g?this.grupBasla():this.grupVazgec(b?'Kimse cevap vermedi':d.l.length>1?'Arkadaşların şu an gelemiyor':h[0]===2?'Arkadaşın şu an meşgul':h[0]===3?'Arkadaşın oyundan çıktı':'Arkadaşın daveti kabul etmedi');
-      const j=h.join();if(j!==this.gdJ||!dlg.open){this.gdJ=j;const M=BOLUM.find(b=>b.id===d.m);UI.ac(`${M.sehir} seferi`,`<p class="soz">Arkadaşlarının cevabı bekleniyor.</p><ul class="ipu">${d.l.map((p,i)=>`<li><b>${esc(this.es.get(p)?.ad||'Arkadaşın')}</b>${h[i]===null?'Bekleniyor':['Gelmiyor','Geliyor','Meşgul','Çıktı'][h[i]]}</li>`).join('')}</ul><div class="sec">${g?'<button class="go" data-a="b">Gelenlerle başla</button>':''}<button data-a="v">Vazgeç</button></div>`,{b:()=>this.grupBasla(),v:()=>this.grupVazgec()},false)}return}
+      const j=h.join();if(j!==this.gdJ||!dlg.open){this.gdJ=j;const M=ORT.bolum(d.m);UI.ac(`${M.sehir} seferi`,`<p class="soz">Arkadaşlarının cevabı bekleniyor.</p><ul class="ipu">${d.l.map((p,i)=>`<li><b>${esc(this.es.get(p)?.ad||'Arkadaşın')}</b>${h[i]===null?'Bekleniyor':['Gelmiyor','Geliyor','Meşgul','Çıktı'][h[i]]}</li>`).join('')}</ul><div class="sec">${g?'<button class="go" data-a="b">Gelenlerle başla</button>':''}<button data-a="v">Vazgeç</button></div>`,{b:()=>this.grupBasla(),v:()=>this.grupVazgec()},false)}return}
     if(c){const E=this.es.get(c.e),o=E?.ham?.gd,bit=t=>{this.gc=null;this.yolla({gr:null});UI.kapa();if(UI.menude&&S.online)UI.online();UI.toast(t,4)};
       if(!E||E.gitti&&simdi-E.gitti>4000||o?.i!==c.i||simdi-c.t>75e3)return bit('Davet geri çekildi');
       if(o.s===3){const l=Array.isArray(o.l)?o.l.filter(p=>typeof p==='string').slice(0,ORT.EN+1):[],n=l.indexOf(this.ben);if(n<1||l[0]!==c.e)return bit('Görev sensiz başladı');this.gc=null;ORT.girGrup(c.M,c.k,c.i,l,n)}return}
     for(const E of this.es.values()){const o=E.ham?.gd;if(E.gitti||!o||o.s!==1||!Array.isArray(o.l)||!o.l.includes(this.ben)||typeof o.i!=='string'||o.i.length>12||this.gor.has(o.i))continue;
-      const M=BOLUM.find(b=>b.id===o.m),k=Number.isSafeInteger(o.k)?Math.abs(o.k)%1e9:0,i=o.i;if(!M){this.gor.add(i);this.yolla({gr:[i,0]});continue}
+      const M=ORT.bolum(o.m),k=Number.isSafeInteger(o.k)?Math.abs(o.k)%1e9:0,i=o.i;if(!M){this.gor.add(i);this.yolla({gr:[i,0]});continue}
       if(!this.musait()){if((E.gT??=simdi)&&simdi-E.gT>25e3||['gorev','duello'].includes(this.yer())){this.gor.add(i);E.gT=null;this.yolla({gr:[i,2]})}continue}
       E.gT=null;this.gor.add(i);this.sonuc=0;sfx('boru',.5);const ad=o.l.filter(p=>p!==this.ben).map(p=>this.es.get(p)?.ad).filter(Boolean);
-      UI.ac('Göreve çağrıldın',`<p class="soz">${esc(E.ad)} seni ${M.sehir} kalesine birlikte sızmaya çağırıyor.</p><ul class="ipu"><li><b>Hedef</b>${M.ad}, ${M.ulke}</li>${ad.length?`<li><b>Çağrılan öteki arkadaşlar</b>${esc(ad.join(', '))}</li>`:''}<li><b>Kural</b>Yere düşen arkadaşını kaldırabilirsin</li>${ORT.acikMi(M)?'':'<li><b>Bu bölüm sende kapalı</b>Akçe ve tecrübe alırsın, bölüm bitmiş sayılmaz</li>'}</ul><div class="sec"><button class="go" data-a="k">Birlikte git</button><button data-a="r">Gitme</button></div>`,{
-        k:()=>{UI.kapa();if(E.ham?.gd?.i!==i||E.gitti)return UI.toast('Davet geri çekildi');this.gc={i,e:E.peer,t:Date.now(),M,k};this.yolla({gr:[i,1]});UI.ac(`${M.sehir} seferi`,`<p class="soz">Hazırsın. ${esc(E.ad)} başlatınca kaleye gireceksiniz.</p><div class="sec"><button data-a="v">Vazgeç</button></div>`,{v:()=>{this.gc=null;this.yolla({gr:[i,0]});UI.kapa();if(UI.menude)UI.online()}},false);this.grupBak()},
+      UI.ac('Göreve çağrıldın',`<p class="soz">${esc(E.ad)} ${M.magara?'seni haydut mağarasını birlikte basmaya çağırıyor.':`seni ${M.sehir} kalesine birlikte sızmaya çağırıyor.`}</p><ul class="ipu"><li><b>Hedef</b>${M.ad}, ${M.ulke}</li>${ad.length?`<li><b>Çağrılan öteki arkadaşlar</b>${esc(ad.join(', '))}</li>`:''}<li><b>Kural</b>Yere düşen arkadaşını kaldırabilirsin</li>${ORT.acikMi(M)?'':'<li><b>Bu bölüm sende kapalı</b>Akçe ve tecrübe alırsın, bölüm bitmiş sayılmaz</li>'}</ul><div class="sec"><button class="go" data-a="k">Birlikte git</button><button data-a="r">Gitme</button></div>`,{
+        k:()=>{UI.kapa();if(E.ham?.gd?.i!==i||E.gitti)return UI.toast('Davet geri çekildi');this.gc={i,e:E.peer,t:Date.now(),M,k};this.yolla({gr:[i,1]});UI.ac(`${M.sehir} seferi`,`<p class="soz">Hazırsın. ${esc(E.ad)} başlatınca birlikte gireceksiniz.</p><div class="sec"><button data-a="v">Vazgeç</button></div>`,{v:()=>{this.gc=null;this.yolla({gr:[i,0]});UI.kapa();if(UI.menude)UI.online()}},false);this.grupBak()},
         r:()=>{UI.kapa();this.yolla({gr:[i,0]});if(UI.menude)UI.online()}},false);return}},
   /* ---- yazılı sohbet: son dört söz durumda durur, numarası yeni olan bir kez gösterilir ---- */
   sessiz:new Set,log:[],sb:[],mn:Date.now(),
