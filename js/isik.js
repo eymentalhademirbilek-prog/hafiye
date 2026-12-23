@@ -101,7 +101,7 @@ void main(){vec3 c=texture2D(t,v).rgb;vec3 b=texture2D(b1,v).rgb*.75+texture2D(b
   l=clamp(l,0.,1.);c*=mix(mix(vec3(.94,.99,1.06),vec3(1.035,1.01,.95),smoothstep(.15,.8,l)),mix(vec3(.80,.93,1.16),vec3(1.04,1.,.96),smoothstep(.22,.75,l)),ge);
   vec2 q=v-.5;c*=1.-dot(q,q)*mix(.5,.72,ge);float n=fract(sin(dot(gl_FragCoord.xy+zm,vec2(12.9898,78.233)))*43758.5453);c+=(n-.5)/180.;gl_FragColor=vec4(c,1.);}`,{t:T(),b1:T(),b2:T(),hz:T(),k:{value:.5},ge:{value:0},pa:{value:1},hg:{value:0},hr:{value:RNK('#ffd9a0')},zm:{value:0}})}},
   boy(){const s=R.getDrawingBufferSize(this.s??=new THREE.Vector2()),w=s.x|0,h=s.y|0;if(this.rt&&this.w===w&&this.h===h)return;this.w=w;this.h=h;this.rt?.dispose();for(const r of this.b)r.dispose();
-    this.rt=new THREE.WebGLMultisampleRenderTarget(w,h);this.rt.samples=Math.min(4,R.capabilities.maxSamples||4);const f=(n)=>new THREE.WebGLRenderTarget(Math.max(8,w/n|0),Math.max(8,h/n|0),{depthBuffer:false});const n=DOKUN?5:4;this.b=[f(n),f(n),f(n*2.5),f(n*2.5),f(n)]},
+    this.rt=new THREE.WebGLMultisampleRenderTarget(w,h);this.rt.samples=DOKUN?2:4;const f=(n)=>new THREE.WebGLRenderTarget(Math.max(8,w/n|0),Math.max(8,h/n|0),{depthBuffer:false});const n=DOKUN?5:4;this.b=[f(n),f(n),f(n*2.5),f(n*2.5),f(n)]},
   gec(m,hedef,u){for(const i in u){const x=m.uniforms[i];if(x.value?.isVector2&&Array.isArray(u[i]))x.value.set(...u[i]);else x.value=u[i]}this.q.material=m;R.setRenderTarget(hedef);R.render(this.sc,this.kr)},
   /* sahne: çizilecek sahne; el: birinci şahıs eli çizilsin mi */
   ciz(sahne,k,{el=0,st=0}={}){

@@ -1,6 +1,6 @@
 /* çizim, bölüm kurma, yol bulma, oyuncu, muhafızlar */
 const G={play:false,L:null,studio:null,fp:false,t:0};
-const R=new THREE.WebGLRenderer({canvas:$('game'),antialias:true,powerPreference:'high-performance'});
+const R=new THREE.WebGLRenderer({canvas:$('game'),antialias:!(IN.touch&&window.WebGL2RenderingContext),powerPreference:'high-performance'});
 R.autoClear=false;R.shadowMap.enabled=!IN.touch;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const cam=new THREE.PerspectiveCamera(65,1,.06,420),vmS=new THREE.Scene(),vmC=new THREE.PerspectiveCamera(55,1,.01,10);
 const vmH=new THREE.HemisphereLight('#dff2ff','#4a5a6a',.95),vmD=new THREE.DirectionalLight('#fff3d6',.6);vmD.position.set(1,2,1);vmS.add(vmH,vmD);

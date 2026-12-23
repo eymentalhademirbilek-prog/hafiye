@@ -120,7 +120,7 @@ const ORT={
     if(b===1&&L.esir&&!L.oldu)L.esirAtta=1;for(const k of q.at.values())if(!k.dead)this.atliSil(L,k);AG.sil(E);UI.toast(b===1?`${E.ad} kurtuldu. Sıra sende`:b===2?`${E.ad} yakalandı. Artık yalnızsın`:`${E.ad} ayrıldı. Göreve yalnız devam ediyorsun`,6)},
   /* yarım saniyede bir: gelmeyen ya da çıkan arkadaş */
   bak(){const L=this.L;if(!L)return;const q=L.ort,E=q.E;if(G.L!==L){this.birak();return}if(L.bitti||q.yok)return;
-    if(!q.geldi){if(Date.now()-q.bas>45e3)this.ayrildi(3);return}if(E.gitti&&Date.now()-E.gitti>15e3||E.y!=='gorev'&&!E.gitti||E.ham?.c&&E.ham.c.i!==q.i)this.ayrildi(E.ham?.c?.i===q.i&&E.ham.c.b||3)},
+    if(!q.geldi){if(Date.now()-q.bas>45e3)this.ayrildi(3);return}if(E.gitti&&Date.now()-E.gitti>20e3||E.y!=='gorev'&&!E.gitti||E.ham?.c&&E.ham.c.i!==q.i)this.ayrildi(E.ham?.c?.i===q.i&&E.ham.c.b||3)},
   birak(){const L=this.L;if(!L)return;this.L=null;AG.yolla({c:{i:L.ort.i,b:L.ort.sonuc||(L.bitti?2:3)}})},
   /* ---- davet ---- */
   acikMi:M=>{const i=BOLUM.indexOf(M);return i===0||!!S.done[BOLUM[i-1].id]},

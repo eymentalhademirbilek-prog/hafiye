@@ -158,7 +158,7 @@ const mektup=()=>{UI.ac('Mühürlü mektup',`<p id="letter">${scr(0)}</p><button
   kir:()=>{sfx('ac');$('seal').hidden=true;let k=S.anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches?0:999;clearInterval(dec);dec=setInterval(()=>{k+=3;const l=$('letter');if(!l)return clearInterval(dec);if(k>=TXT.length){clearInterval(dec);l.textContent=TXT;$('mb').hidden=false}else l.textContent=scr(k)},35)},
   devam:()=>{UI.kapa();yeniOyun();$('menu').hidden=true;UI.menude=false;karakterEkran(false,()=>sinema(()=>{S.look&&UI.harita(true)}))}},false);UI.kapanmaz=false};
 $('new').onclick=()=>{if(S.look&&(S.xp||S.lvl>1||Object.keys(S.done).length))UI.ac('Yeni oyun',`<p>${esc(S.alias)} adlı kaydın silinecek: seviye ${S.lvl}, ${akT(S.akce)}, ${Object.keys(S.done).length} görev.</p><div class="row"><button class="go" data-a="e">Sil ve yeniden başla</button></div>`,{e:mektup});else mektup()};
-$('onlb').onclick=()=>{if(!S.look){UI.ac('Online oyna','<p>Önce hikâyede karakterini yap. Online’a aynı karakterle girersin.</p><div class="row"><button class="go" data-a="m">Karakterini yap</button></div>',{m:mektup});return}AG.ayar(true);UI.online()};
+$('onlb').onclick=()=>{if(!S.look){UI.ac('Online oyna','<p>Önce hikâyede karakterini yap. Online’a aynı karakterle girersin.</p><div class="row"><button class="go" data-a="m">Karakterini yap</button></div>',{m:()=>{UI.kapa();yeniOyun();$('menu').hidden=true;UI.menude=false;karakterEkran(false,()=>{anaMenu();AG.ayar(true);AG.geriGel()||UI.online()})}});return}AG.ayar(true);UI.online()};
 $('cont').onclick=()=>S.look?UI.harita(true):mektup();
 $('opts').onclick=()=>UI.ayar();$('about').onclick=()=>UI.kilavuz();
 /* fener */
@@ -172,7 +172,7 @@ gocur();resize();durum();requestAnimationFrame(dongu);
 }
 /* bütün dosyalar yüklendikten sonra */
 AG.bagla();
-if(AG.gelenKod)$('onlb').click();
+if(!AG.geriGel()&&AG.gelenKod)$('onlb').click();
 /* iPhone büyütme ayarını dinlemez: hareketi durdur, yine de büyüdüyse eski haline getir */
 for(const t of['gesturestart','gesturechange','dblclick'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
