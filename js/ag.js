@@ -44,7 +44,7 @@ const AG={
     for(const q of c.peers)if(q.sameTab)this.ben=q.peer;
     for(const q of c.left){const E=this.es.get(q.peer);if(E)E.gitti=Date.now()-(q.kesin?1e5:0)}
     for(const q of c.peers){if(q.sameTab||q.kind!=='viewer')continue;const p=q.presence;let E=this.es.get(q.peer);if(E&&E.ham===p){E.gitti=0;continue}
-      if(p.v!==1||p.y==='yok'){if(E&&!E.gitti)E.gitti=Date.now();continue}
+      if(p.v!==1||p.y==='yok'){if(E&&!E.gitti)E.gitti=Date.now()-14e3;continue}
       const yeni=!E;if(yeni)this.es.set(q.peer,E={peer:q.peer,by:q.by,benim:q.isMe,buf:[],off:1e18,fn:null,en:null});
       E.gitti=0;E.ham=p;E.pf=this.profil(p);E.ad=E.pf.n;E.son=Date.now();
       const y=['sehir','arena','duello','gorev','lobi','menu'].includes(p.y)?p.y:'menu',il=BOLUM.some(b=>b.id===p.il)?p.il:'',eskiY=E.y;if(y!==E.y||il!==E.il){E.buf.length=0;E.off=1e18}E.y=y;E.il=il;
