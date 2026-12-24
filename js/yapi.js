@@ -22,7 +22,7 @@ const pervaneB=()=>{const b=new Build;for(let i=0;i<4;i++){const a=i*Math.PI/2;b
 const YAPI={
   koy_:null,ger:[],/* sahnedeki yapılar */
   liste:()=>S.il?[]:S.yapi,
-  dolu(x,z,r){for(const K of KALE.hepsi())if(Math.hypot(x-K.x,z-K.z)<33+r)return true;for(const y of this.ger)if(Math.hypot(x-y.v.x,z-y.v.z)<YT[y.v.t].r+r)return true;return false},
+  dolu(x,z,r){for(const K of KALE.hepsi())if(Math.hypot(x-K.x,z-K.z)<50+r)return true;for(const y of this.ger)if(Math.hypot(x-y.v.x,z-y.v.z)<YT[y.v.t].r+r)return true;return false},
   don:(y,u,v)=>{const c=Math.cos(y.r),s=Math.sin(y.r);return[y.x+u*c+v*s,y.z-u*s+v*c]},
   kur(L){this.L=L;this.koy_=null;this.ger=[];for(const y of this.liste())this.koy(L,y,1);for(const E of AG.es.values())E.ypJ=null;L.upd.push(dt=>this.adim(L,dt))},
   koy(L,y,ben){const b=new Build,g=new Build,T=YT[y.t],k=new THREE.Group();YCIZ[y.t](b,g);const h=y.y??=L.h(y.x,y.z);k.position.set(y.x,h,y.z);k.rotation.y=y.r;k.add(b.mesh());let gm=null;if(g.p.length){gm=g.mesh(GLOW);k.add(gm)}

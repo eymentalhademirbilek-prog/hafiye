@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),KEY='hafiye-1';
 let G_lock=()=>{};
 const S={maymuncuk:0,tuslar:{},sakin:false,isaret:true,ters:false,music:45,fx:60,anim:true,cone:true,rag:true,kan:true,hafif:false,parlak:50,sens:50,found:[],alias:'',look:null,akce:120,xp:0,lvl:1,puan:0,
   bec:{can:0,dayan:0,guc:0,zipla:0,ok:0,kilic:0,demir:0,buyu:0},gear:{kilic:1,hancer:1,yay:1,zirh:0,at:1,nacak:0,cekic:0},kal:{kilic:0,hancer:0,zirh:0},oklar:12,kuburMax:20,kement:0,carik:0,
-  bag:8,inv:[],sandik:[],tarif:['can'],buyu:[],buyuSec:'',done:{},dukkan:[null,null,null,null],suc:[],hain:0,giyim:'',fov:25,saat:9,gun:1,soy:{},kisla:0,asker:0,cesetAraba:0,kocbasi:0,lagim:0,direk:0,nam:0,fetih:{},il:'',ilv:{},turn:0,ceset:{n:0,v:0},kaftan:'#157f86',ogren:{},son:0,online:true,duello:{k:0,y:0},tanidik:{},dolap:[],katir:[],atOdun:0,yapi:[],kale:null,magara:{},kesif:''};
+  bag:8,inv:[],sandik:[],tarif:['can'],buyu:[],buyuSec:'',done:{},dukkan:[null,null,null,null],suc:[],hain:0,giyim:'',fov:25,saat:9,gun:1,soy:{},kisla:0,asker:0,cesetAraba:0,kocbasi:0,lagim:0,direk:0,nam:0,fetih:{},il:'',ilv:{},turn:0,ceset:{n:0,v:0},kaftan:'#157f86',ogren:{},son:0,online:true,duello:{k:0,y:0},tanidik:{},dolap:[],katir:[],atOdun:0,yapi:[],kale:null,magara:{},kesif:'',hzm:[],kurek:0};
 const DEF=JSON.parse(JSON.stringify(S));
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 for(const k of['bec','gear','kal'])S[k]={...DEF[k],...S[k]};
@@ -36,6 +36,7 @@ const wake=()=>{if(ac){ac.state==='suspended'&&ac.resume();return}const A=window
 addEventListener('pointerup',wake);addEventListener('keydown',wake);
 function sfx(n,g=1){if(!ac||!S.fx)return;({
   kes:()=>{noise(0,.06,.8*g,700,1.1);tone(170,0,.1,.4*g,'square',80);noise(.03,.1,.25*g,2100,1)},devril:()=>{for(let i=0;i<7;i++)noise(i*.09,.12,.3*g,rand(300,900),1.2);noise(.55,.7,.5*g,260,.5);tone(180,0,.8,.12*g,'sawtooth',60)},
+  ulu:()=>{tone(320,0,.5,.16*g,'sawtooth',620);tone(620,.45,1.1,.16*g,'sawtooth',430)},homur:()=>{tone(95,0,.7,.4*g,'sawtooth',60);noise(0,.7,.4*g,190,.7)},
   tik:()=>pluck(H[4],fg),ac:()=>pluck(H[0],fg),iyi:()=>{pluck(H[2],fg);pluck(H[4],fg,.12);pluck(H[7],fg,.24)},seviye:()=>[0,2,4,7].forEach((i,t)=>pluck(H[i]*1.0,fg,t*.1,.7)),
   adim:()=>noise(0,.07,.16*g,240,.8),nal:()=>{noise(0,.05,.3*g,700,2);noise(.09,.05,.22*g,560,2)},savur:()=>noise(0,.16,.25,1500,.7),vur:()=>{noise(0,.12,.6,380,.8);tone(130,0,.12,.4,'sine',60)},celik:()=>{tone(2300,0,.25,.12,'triangle',1700);noise(0,.05,.4,3200,2)},ok:()=>noise(0,.13,.35,2100,1.5),
   kumas:()=>{for(let i=0;i<3;i++)noise(i*.13,.16,.17*g,rand(900,1900),.6)},kanca:()=>{tone(1650,0,.3,.16*g,'triangle',1500);tone(2480,.02,.2,.1*g,'triangle');noise(0,.05,.3*g,2800,3)},ip:()=>noise(0,.22,.14*g,620,1.5),saman:()=>{for(let i=0;i<5;i++)noise(i*.05,.14,.2*g,rand(1800,3600),.8)},him:()=>{tone(150,0,.13,.2*g,'sawtooth',128);tone(120,.17,.24,.2*g,'sawtooth',172)},

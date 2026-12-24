@@ -23,6 +23,8 @@ function simge(id){
  let body='<path d="'+(paths[id]||paths.canta)+'"/>';
  if(HERB[id])body=`<path d="M10 37 25 9M14 29Q3 26 6 14Q16 18 14 29M17 24Q28 18 33 21Q28 29 17 24" stroke="#338772" fill="#61ae75"/><path d="M25 17Q11 15 18 7L23 9Q21 0 29 4L29 9Q38 6 34 14L29 15Z" fill="${c}" stroke="#916b45"/>`;
  else if(id==='casus')body='<path fill="#243654" stroke="#c89b58" d="M6 36 10 21Q9 5 20 3Q31 5 30 21L36 36 23 32 20 36 16 32Z"/><path fill="#0c1425" stroke="#6aa9a1" d="M12 21Q14 12 20 9 26 12 28 21L20 26Z"/><path d="M17 19h6" stroke="#eec689"/>';
+ else if(t?.post)body=`<path fill="${t.c}" stroke="#2b1a10" d="M8 4 14 7H26L32 4 33 12 30 17 31 27 36 34 28 35 24 31H16L12 35 4 34 9 27 10 17 7 12Z"/><path fill="${t.c2}" stroke="none" d="M16 12h8l1 8-2 8h-6l-2-8Z"/>`;
+ else if(id==='et')body='<path fill="#b5442f" stroke="#5a1a12" d="M6 14Q10 4 22 6 34 9 32 20 29 30 18 30 7 28 6 14Z"/><path fill="#e8a08a" stroke="none" d="M12 15q4-6 11-3 5 4 1 9-7 4-12-6Z"/><path stroke="#f3ead2" stroke-width="4" d="M29 27l7 7"/>';
  else if(id==='cevher')body='<path fill="#708898" stroke="#283c4a" d="M3 29 9 13 23 5 34 14 37 29 22 36Z"/><path fill="#a2b6be" stroke="#314250" d="M9 13 21 17 34 14 23 5ZM21 17 15 29 22 36"/>';
  else if(t&&id!=='yuzuk')body=`<path fill="#905531" stroke="#c99e5f" d="M15 3h10v6H15Z"/><path d="M15 10H25V16Q35 20 33 30Q32 37 20 37T7 30Q5 20 15 16Z" stroke="#7f9d9e" fill="#d7eee9"/><path fill="${c}" stroke="#537586" stroke-width="1" d="M10 24Q16 21 21 24T30 24Q34 35 20 35T10 24Z"/><path stroke="#fff" d="M12 27q-1 3 2 5"/>${t.z?'<path stroke="#352a46" d="M17 26l6 6m0-6-6 6"/>':''}`;
  return `<svg class="ikon" aria-hidden="true" viewBox="0 0 40 40" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`
@@ -45,7 +47,7 @@ const UI={
   kapa(){if(dlg.open)dlg.close()},
   konus(kim,soz,sec){this.ac(kim,`<p class="soz">${esc(soz)}</p><div class="sec">${sec.map((s,i)=>`<button data-a="s${i}">${esc(s[0])}</button>`).join('')}</div>`,Object.fromEntries(sec.map((s,i)=>['s'+i,()=>{this.kapa();s[1]&&s[1]()}])),false);this.kapanmaz=false},
   hud(){if(!G.play)return;const w=SILAH.filter(silahVar);$('silah').innerHTML=w.map(x=>`<button data-w="${x}" class="${P.w===x?'on':''}"><small>${SILAH.indexOf(x)+1}</small>${ik(x)}${SILAHAD[x].replace('İpek kement','Kement')}${x==='yay'?` ${S.oklar}`:''}</button>`).join('')+(S.lagim&&!G.L?.city?`<button data-w="kazma" class="${P.w==='kazma'?'on':''}"><small>X</small>${ik('kazma')}Kazma</button>`:'');
-    $('ad').textContent=S.alias;$('sev').textContent=S.lvl;$('akce').textContent=akT(S.akce);const c=say('can'),s=say('sis');$('hizli').innerHTML=`<button data-h="can"><small>H</small>${ik('iksir')}İksir ${c}</button>${s?`<button data-h="sis"><small>G</small>${ik('sis')}Sis ${s}</button>`:''}${S.buyuSec?`<button data-h="buyu" id="bBuyu"><small>Q</small>${ik('buyu')}${BUYU[S.buyuSec].ad}</button>`:''}${G.L?.dost?`<button data-h="emir" class="emr">${ik('emir')}Emir</button>`:''}${AG.acik()&&G.L?.mod!=='duello'?`<button data-h="onl"><small>O</small>${ik('onl')}Online ${AG.canlar().length}</button>`:''}${AG.acik()&&AG.yakinlar().length?`<button data-h="tp"><small>J</small>${ik('buyu')}Işınlan</button>`:''}${AG.acik()&&AG.canlar().length?`<button data-h="yaz"><small>Enter</small>${ik('sohbet')}Sohbet</button>`:''}${G.L?.tip==='sehir'?`<button data-h="dunya"><small>N</small>${ik('dunya')}Harita</button>`:''}<button data-h="canta"><small>I</small>${ik('canta')}Çanta</button><button data-h="kam"><small>V</small>${ik('kam')}Kamera</button><button data-h="dur"><small>Esc</small>${ik('dur')}Menü</button>`;this.emirCiz();simgeBar()},
+    $('ad').textContent=S.alias;$('sev').textContent=S.lvl;$('akce').textContent=akT(S.akce);const c=say('can'),s=say('sis');$('hizli').innerHTML=`<button data-h="can"><small>H</small>${ik('iksir')}İksir ${c}</button>${s?`<button data-h="sis"><small>G</small>${ik('sis')}Sis ${s}</button>`:''}${S.buyuSec?`<button data-h="buyu" id="bBuyu"><small>Q</small>${ik('buyu')}${BUYU[S.buyuSec].ad}</button>`:''}${G.L?.dost&&!G.L.city?`<button data-h="emir" class="emr">${ik('emir')}Emir</button>`:''}${AG.acik()&&G.L?.mod!=='duello'?`<button data-h="onl"><small>O</small>${ik('onl')}Online ${AG.canlar().length}</button>`:''}${AG.acik()&&AG.yakinlar().length?`<button data-h="tp"><small>J</small>${ik('buyu')}Işınlan</button>`:''}${AG.acik()&&AG.canlar().length?`<button data-h="yaz"><small>Enter</small>${ik('sohbet')}Sohbet</button>`:''}${G.L?.tip==='sehir'?`<button data-h="dunya"><small>N</small>${ik('dunya')}Harita</button>`:''}<button data-h="canta"><small>I</small>${ik('canta')}Çanta</button><button data-h="kam"><small>V</small>${ik('kam')}Kamera</button><button data-h="dur"><small>Esc</small>${ik('dur')}Menü</button>`;this.emirCiz();simgeBar()},
   frame(){const L=G.L;
     if(IN.touch){
       $('tRun').classList.toggle('on',!!IN.run);$('tCro').classList.toggle('on',!!IN.crouch);
@@ -84,7 +86,7 @@ const UI={
   },
   canta(secilen,filtre='all',onay=false){
     if(!G.play)return;
-    const ids=[...new Set(S.inv.map(x=>x.id))],kategori=id=>ITEM[id].ot||id==='cevher'?'mal':id==='casus'||id==='yuzuk'?'esya':'iksir';
+    const ids=[...new Set(S.inv.map(x=>x.id))],kategori=id=>ITEM[id].ot||ITEM[id].post||id==='cevher'?'mal':id==='casus'||id==='yuzuk'?'esya':'iksir';
     const listed=ids.filter(id=>filtre==='all'||kategori(id)===filtre);
     listed.sort((x,y)=>['can','sis','hiz','golge','casus'].indexOf(y)>=0?(['can','sis','hiz','golge','casus',...ids].indexOf(x)-['can','sis','hiz','golge','casus',...ids].indexOf(y)):['can','sis','hiz','golge','casus'].includes(x)?-1:ITEM[x].ad.localeCompare(ITEM[y].ad,'tr'));
     const id=listed.includes(secilen)?secilen:listed[0],t=ITEM[id];
@@ -100,9 +102,10 @@ const UI={
     let info='<p>Bu bölüm boş.</p>';
     if(t){
       const recipes=Object.entries(TARIF).filter(([k,v])=>S.tarif.includes(k)&&v.m.includes(id)).map(([k])=>ITEM[k].ad);
-      const use=({casus:'Giy',sis:'Sis at',can:'İç',hiz:'İç',golge:'İç'})[id];
+      const use=({casus:'Giy',sis:'Sis at',can:'İç',hiz:'İç',golge:'İç',et:'Ye'})[id];
       a.use=()=>{if(!say(id)||!use)return;this.kapa();
         if(id==='casus')P.giy();else if(id==='can')P.icIksir();else if(id==='sis')P.sisAt();
+        else if(id==='et'){cikar('et');P.hp=Math.min(maxHp(),P.hp+30);sfx('iyi');this.toast('Av etini yedin')}
         else{cikar(id);P.buffs[id]=id==='hiz'?30:45;sfx('iksir');this.toast(t.ad+' içtin')}this.hud()
       };
       info=`<div class="detaybas">${simge(id)}<div><h3>${t.ad}</h3><small>${say(id)} adet · Bölme başına ${t.n}</small></div></div>
@@ -144,7 +147,7 @@ const UI={
   buyucu(){const A={},ik=Object.keys(TARIF);const iks=ik.map(k=>{const t=TARIF[k],b=S.tarif.includes(k),bek=S.bec.buyu<t.s,ek=t.m.some(m=>!say(m));A['a'+k]=()=>this.al(k,()=>this.buyucu());A['t'+k]=()=>this.ode(t.f,()=>{S.tarif.push(k);sfx('iyi');this.buyucu()});A['u'+k]=()=>{if(ek)return this.toast('Malzemen eksik: '+t.m.filter(m=>!say(m)).map(m=>HERB[m].ad).join(', '));uretIksir(k)};
       return{ad:ITEM[k].ad,ne:`${ITEM[k].ne}${b?' · '+t.m.map(m=>`${HERB[m].ad} (${say(m)})`).join(', '):''}${bek?` · büyücülük ${t.s} ister`:''}`,b:[['a'+k,akT(ITEM[k].f)],b?['u'+k,'Kendin yap',bek]:['t'+k,`Tarif ${t.f}`]]}});
     const bu=Object.keys(BUYU).map(k=>{const b=BUYU[k];A['b'+k]=()=>this.ode(b.f,()=>{S.buyu.push(k);S.buyuSec=k;this.buyucu()});return{ad:b.ad,ne:b.ne+(b.s?` · büyücülük ${b.s} ister`:''),b:[['b'+k,S.buyu.includes(k)?'Biliyorsun':akT(b.f),S.buyu.includes(k)||S.bec.buyu<b.s]]}});
-    const sat=S.inv.filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i&&!['yuzuk','casus'].includes(x.id)).map(x=>{const f=satisF(Math.max(3,Math.floor(ITEM[x.id].f*.5)));A['s'+x.id]=()=>{cikar(x.id);addAkce(f);sfx('para');this.hud();this.buyucu()};return{ad:ITEM[x.id].ad,ne:`Sende ${say(x.id)}`,b:[['s'+x.id,`Sat ${f}`]]}});
+    const sat=S.inv.filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i&&!['yuzuk','casus','et'].includes(x.id)&&!ITEM[x.id].post).map(x=>{const f=satisF(Math.max(3,Math.floor(ITEM[x.id].f*.5)));A['s'+x.id]=()=>{cikar(x.id);addAkce(f);sfx('para');this.hud();this.buyucu()};return{ad:ITEM[x.id].ad,ne:`Sende ${say(x.id)}`,b:[['s'+x.id,`Sat ${f}`]]}});
     this.ac('Büyücü Mürüvet',`<h3>İksir ve zehir</h3>${this.mal(iks)}<h3>Büyüler</h3>${this.mal(bu)}<h3>Sat</h3>${sat.length?this.mal(sat):'<p>Satacak malın yok. Yayladan ot getirirsen alırım.</p>'}`,A)},
   derici(){const i=FIYAT.kapasite.indexOf(S.bag),n=FIYAT.kapasite[i+1],r=[];if(n)r.push({ad:`${n} bölmeli çanta`,ne:`Şimdiki çantan ${S.bag} bölme`,b:[['bag',akT(FIYAT.f[i+1])]]});r.push({ad:'İpek kement',ne:'Arkadan yaklaşınca hiç ses çıkarmadan boğar',b:[['kem',S.kement?'Sende':'160 akçe',S.kement]]},{ad:'Keçe tabanlı çarık',ne:'Koşarken daha az duyulursun',b:[['car',S.carik?'Sende':'190 akçe',S.carik]]},{ad:'Büyük ok kuburu',ne:'35 ok taşırsın',b:[['kub',S.kuburMax>20?'Sende':'150 akçe',S.kuburMax>20]]});
     this.ac('Derici',this.mal(r),{bag:()=>this.ode(FIYAT.f[i+1],()=>{S.bag=n;this.derici()}),kem:()=>this.ode(160,()=>{S.kement=1;this.derici()}),car:()=>this.ode(190,()=>{S.carik=1;this.derici()}),kub:()=>this.ode(150,()=>{S.kuburMax=35;S.oklar+=10;this.derici()})})},

@@ -393,7 +393,7 @@ class Kisi{
 }
 /* şu an yaptığın şey suç mu */
 const yasadisi=L=>P.sucT>0?P.sucAd:L.evde&&!L.evde.benim?'haneye':P.yuk?'cinayet':'';
-const puffs=p=>{for(let i=0;i<2;i++)puff({x:p.x+rand(-.2,.2),y:.2+rand(0,.3),z:p.z+rand(-.2,.2)},'#c9b28a',.5,.28)};
+const puffs=p=>{for(let i=0;i<2;i++)puff({x:p.x+rand(-.2,.2),y:(p.y||0)+.2+rand(0,.3),z:p.z+rand(-.2,.2)},'#c9b28a',.5,.28)};
 const ayir=(L,dt)=>{const a=L.ppl;for(let i=0;i<a.length;i++){const g=a[i];if(g.dead||g.duz||g.state!=='saldir')continue;for(let j=0;j<a.length;j++){const h=a[j];if(h===g||h.dead)continue;const x=g.p.x-h.p.x,z=g.p.z-h.p.z,d=Math.hypot(x,z);if(d<.9&&d>.01){g.p.x+=x/d*dt*2;g.p.z+=z/d*dt*2}}}};
 
 /* ---- kamera ---- */
