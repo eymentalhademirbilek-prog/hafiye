@@ -53,7 +53,7 @@ function sfxYer(n,x,z,men=18,g=1){if(!ac||!S.fx)return;const dx=x-P.p.x,dz=z-P.p
 const K={},IN={mx:0,my:0,lx:0,ly:0,atk:false,atkHit:false,block:false,run:false,jump:false,crouch:false,use:false,locked:false,touch:matchMedia('(pointer:coarse)').matches};
 const inGame=()=>G.play&&!UI.busy();
 /* Kısayollar, eski kayıtlarla uyumlu bir eşleme tablosunda tutulur. */
-const tuslar={KeyW:'İleri',KeyS:'Geri',KeyA:'Sola',KeyD:'Sağa',KeyE:'Etkileşim',Space:'Zıpla',KeyC:'Eğil',ShiftLeft:'Koş',KeyI:'Çanta',KeyV:'Kamera',KeyH:'Can iksiri',KeyG:'Sis şişesi',KeyQ:'Büyü',KeyK:'Beceriler',KeyT:'Tarifler',KeyX:'Kazma',KeyR:'Destek direği',KeyB:'Önceki silah',KeyM:'İşaretler',KeyJ:'Arkadaşına ışınlan',KeyN:'Dünya haritası'};
+const tuslar={KeyZ:'Takla',KeyL:'Tekme',KeyW:'İleri',KeyS:'Geri',KeyA:'Sola',KeyD:'Sağa',KeyE:'Etkileşim',Space:'Zıpla',KeyC:'Eğil',ShiftLeft:'Koş',KeyI:'Çanta',KeyV:'Kamera',KeyH:'Can iksiri',KeyG:'Sis şişesi',KeyQ:'Büyü',KeyK:'Beceriler',KeyT:'Tarifler',KeyX:'Kazma',KeyR:'Destek direği',KeyB:'Önceki silah',KeyM:'İşaretler',KeyJ:'Arkadaşına ışınlan',KeyN:'Dünya haritası'};
 const tusAd=k=>({ShiftLeft:'Sol Shift',Space:'Boşluk',ShiftRight:'Sağ Shift',Tab:'Tab'}[k]||k.replace('Key',''));
 const tusKod=k=>S.tuslar?.[k]||k,tusYazi=k=>tusAd(tusKod(k));
 const islev=c=>Object.keys(tuslar).find(k=>tusKod(k)===c)||(!tuslar[c]?c:'');
@@ -102,7 +102,7 @@ addEventListener('keydown',e=>{
  if(G.L?.halay?.biz&&!['KeyE','KeyF','Space','Escape','KeyP','Enter'].includes(c)){e.preventDefault();return}
  if(['Space','Tab','Enter','NumpadEnter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(c))e.preventDefault();
  if(!c||K[c]||e.repeat)return;K[c]=1;
- const n={Space:()=>IN.jump=true,KeyE:()=>IN.use=true,KeyF:()=>IN.use=true,KeyC:()=>IN.crouch=!IN.crouch,ControlLeft:()=>IN.crouch=!IN.crouch,KeyV:()=>G.kamera(),KeyQ:()=>P.buyu(),KeyO:()=>!S.online||G.L?.mod==='duello'?0:UI.online(),KeyI:()=>UI.canta(),Tab:()=>UI.canta(),KeyK:()=>UI.beceri(),KeyT:()=>UI.tarif(),KeyH:()=>P.icIksir(),KeyG:()=>P.sisAt(),KeyB:oncekiSilah,KeyN:()=>UI.dunya(),KeyM:isaretDegistir,KeyJ:()=>AG.acik()?AG.isinlan():0,Enter:()=>UI.yaz(),NumpadEnter:()=>UI.yaz(),Escape:()=>UI.duraklat(),KeyP:()=>UI.duraklat()}[c];n&&n();
+ const n={KeyZ:()=>TALIM.start('takla'),KeyL:()=>TALIM.start('tekme'),Space:()=>IN.jump=true,KeyE:()=>IN.use=true,KeyF:()=>IN.use=true,KeyC:()=>IN.crouch=!IN.crouch,ControlLeft:()=>IN.crouch=!IN.crouch,KeyV:()=>G.kamera(),KeyQ:()=>P.buyu(),KeyO:()=>!S.online||G.L?.mod==='duello'?0:UI.online(),KeyI:()=>UI.canta(),Tab:()=>UI.canta(),KeyK:()=>UI.beceri(),KeyT:()=>UI.tarif(),KeyH:()=>P.icIksir(),KeyG:()=>P.sisAt(),KeyB:oncekiSilah,KeyN:()=>UI.dunya(),KeyM:isaretDegistir,KeyJ:()=>AG.acik()?AG.isinlan():0,Enter:()=>UI.yaz(),NumpadEnter:()=>UI.yaz(),Escape:()=>UI.duraklat(),KeyP:()=>UI.duraklat()}[c];n&&n();
  if(/^Digit[1-5]$/.test(c))P.sec(SILAH[+c[5]-1]);else if(/^Digit[67]$/.test(c)&&silahVar(SILAH[+c[5]-1]))P.sec(P.w===SILAH[+c[5]-1]?'el':SILAH[+c[5]-1]);
  if(c==='KeyX'&&S.lagim)P.sec(P.w==='kazma'?'el':'kazma');
  if(c==='KeyR'&&G.L?.yer)yerDestek();

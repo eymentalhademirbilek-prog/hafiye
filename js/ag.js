@@ -67,7 +67,7 @@ const AG={
       if(yeni||eskiY!==y&&eskiY==='menu')if(G.play&&S.online&&y!=='menu'&&!E.benim&&!(Date.now()-(E.hos||0)<6e4)){E.hos=Date.now();UI.toast(`${E.ad} oyuna girdi`,4)}}
     if(ORT.L)ORT.gel();this.pazarlik();this.duelloBak();const n=this.canlar().length;if(n!==this.say||this.hudYaz){this.say=n;this.hudYaz=0;UI.hud()}this.pencereYenile()},
   canlar(){return[...this.es.values()].filter(E=>!E.gitti)},
-  ornek(E,a,t){const s=this.sayi.bind(this),q={x:s(a[0],-1300,1300),y:s(a[1],-5,120),z:s(a[2],-400,2700),yaw:s(a[3],-1e4,1e4),sp:s(a[4],0,20),fl:s(a[5],0,4095)|0,w:SILAH.includes(a[6])?a[6]:'el',kd:s(a[7],1,5,1)|0,at:s(a[8],0,4)|0,ger:s(a[9],0,1),s:s(a[10],0,1e9)|0},n=performance.now();
+  ornek(E,a,t){const s=this.sayi.bind(this),q={x:s(a[0],-1300,1300),y:s(a[1],-5,120),z:s(a[2],-400,2700),yaw:s(a[3],-1e4,1e4),sp:s(a[4],0,20),fl:s(a[5],0,4095)|0,w:SILAH.includes(a[6])?a[6]:'el',kd:s(a[7],1,5,1)|0,at:s(a[8],0,4)|0,ger:s(a[9],0,1),s:s(a[10],0,1e9)|0,tl:s(a[11],0,200)|0},n=performance.now();
     if(!isFinite(t))return;if(E.buf.length&&t<=E.buf[E.buf.length-1].t0)E.off=1e18,E.buf.length=0;E.off=Math.min(E.off===1e18?1e18:E.off+.6,n-t);q.t0=t;q.t=t+E.off;const b=E.buf[E.buf.length-1];if(b&&q.t-b.t>450)E.buf.push({...b,t0:t-60,t:q.t-60});E.buf.push(q);while(E.buf.length>14)E.buf.shift()},
   /* iki örnek arasını doldurur, paket gecikirse az biraz ileri götürür */
   oku(E){const B=E.buf,n=performance.now()-(this.oda?.yavas?.()?290:GECIK);if(!B.length)return null;let i=B.length-1;while(i>0&&B[i].t>n)i--;const a=B[i],b=B[i+1];if(!b){const u=clamp((n-a.t)/1000,0,.15),h=a.fl&8?-1:1,v=a.sp>.3?a.sp*u*h:0;return{...a,x:a.x+Math.sin(a.yaw)*v,z:a.z+Math.cos(a.yaw)*v}}
@@ -75,7 +75,7 @@ const AG={
   /* ---- kendi durumun ---- */
   yayin(dt){const L=G.L;if(P.atk>0&&!this.pa)this.sn++;this.pa=P.atk>0;if(!this.oda||!S.online||(this.bek-=dt)>0)return;const du=L.mod==='duello',or=L.ort&&ORT.L===L&&!L.ort.yok;this.bek=du?.05:.085;
     const r=(x,k=100)=>Math.round((+x||0)*k)/k,geri=P.sp>.4&&!P.ride&&Math.cos(angDiff(Math.atan2(P.vx,P.vz),P.byaw??P.yaw))<-.2,fl=(P.egik()?1:0)|(IN.block&&P.w!=='el'?2:0)|(!P.zemin&&Math.abs(P.vy)>1.2?4:0)|(geri?8:0)|(P.climb?16:0)|(P.hidden||P.buffs.perde>0||L.yer?32:0)|(P.dead?64:0)|(L.canli||L.ort&&L.savas?128:0)|(L.ort&&P.ride&&L.esirAtta&&!L.ort.esirE?256:0)|(P.yuk?512:0)|(P.kap?1024:0)|(L.halay?.biz?2048:0);
-    const p=[r(P.p.x),r(P.p.y),r(P.p.z),r(P.byaw??P.yaw),r(P.sp,10),fl,SILAH.includes(P.w)?P.w:'el',S.gear[P.w]||1,P.ride?P.ride.tier||1:0,r(P.draw,5),this.sn],j=p.join();const c=or&&(L.ort.cift^=1)&&!L.bitti?{c:ORT.paket(L)}:null;if(!c&&j===this.sonP&&!(du&&performance.now()-this.sonT>600))return;this.sonP=j;this.sonT=performance.now();this.yolla({p,t:Math.round(this.sonT),...c})},
+    const p=[r(P.p.x),r(P.p.y),r(P.p.z),r(P.byaw??P.yaw),r(P.sp,10),fl,SILAH.includes(P.w)?P.w:'el',S.gear[P.w]||1,P.ride?P.ride.tier||1:0,r(P.draw,5),this.sn,(P.tkn||0)*3+(P.eylem?.talim?P.eylem.talim.type==='takla'?1:2:0)],j=p.join();const c=or&&(L.ort.cift^=1)&&!L.bitti?{c:ORT.paket(L)}:null;if(!c&&j===this.sonP&&!(du&&performance.now()-this.sonT>600))return;this.sonP=j;this.sonT=performance.now();this.yolla({p,t:Math.round(this.sonT),...c})},
   /* ---- başkasının sureti ---- */
   suret(L,E,duel,x=0,z=0,yaw=0){
     const g0=E.g||this.gorunum(),hm=!duel&&!!((E.buf[E.buf.length-1]?.fl||0)&1024),g=hm?{k:g0.k,o:hamamOut({...DEFLOOK,...g0.k},PES[2])}:g0,k=duel?rakipKoy(L,{ad:E.ad},{out:g.o,yuz:{...DEFLOOK,...g.k},x,z,yaw,hp:duel,dmg:0,kos:0}):new Kisi(L,{role:'uzak',ad:E.ad,out:g.o,yuz:{...DEFLOOK,...g.k},yol:[[x,z,yaw]]});
@@ -95,6 +95,7 @@ const AG={
     if(k.hal){k.hal=0;halayBitir(k.h)}
     if(!k.yakin(f&64||f&1024&&k.hm))k.h.root.position.y=y;
     else anim(k.h,f&1024&&s.sp<.5?{sit:1,kap:1,y}:f&64?{dead:k.oT=Math.min(1,(k.oT||0)+dt*1.6),y}:f&16?{climb:1,y}:s.at?{ride:1,speed:s.sp,atk:k.vt||0,aim:s.ger,y}:{speed:s.sp,crouch:!!(f&1),atk:k.vt||0,block:!!(f&2),omuz:!!(f&512),aim:s.ger,weapon:s.w!=='el',combat:!!(f&128),hava:!!(f&4),yon:f&8?-1:1,vuruldu:k.vurT>0?k.vurT:0,y},dt);
+    /* takla ve tekme */if(s.tl%3&&s.tl!==k.tl)k.tlT=.001;k.tl=s.tl%3?s.tl:k.tl;if(k.tlT>0&&!s.at&&!(f&64)){const y_=k.tl%3===1?'takla':'tekme';k.tlT+=dt/TALIM.lens[y_];if(k.tlT<1&&k.h.body.visible){k.h.root.position.y=y;TALIM.pose(k.h,y_,k.tlT)}else k.tlT=0}else TALIM.neutral(k.h);
     if(!(f&64))k.oT=0;if(k.soz&&(k.soz.t-=dt)<=0)this.sozSil(k)},
   sozSil(k){const m=k.soz.m;k.h.root.remove(m);m.material.map?.dispose();m.material.dispose();k.soz=null},
   soyle(E,t){const k=E.k;if(!k||k.sil||k.L!==G.L)return;if(k.soz)this.sozSil(k);const m=label(t,{s:.72,bg:'#f6f9fb',fg:'#0d1f57'});m.position.y=k.duel?3.15:2.95;k.h.root.add(m);k.soz={m,t:4.5};if(t===SOZ[0])k.h.salute=1.6},

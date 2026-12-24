@@ -29,3 +29,12 @@ const IKON={
 };
 IKON.ayar='<path fill-rule="evenodd" d="'+(()=>{let d='';for(let i=0;i<32;i++){const a=(i-.5)/32*Math.PI*2,r=(i>>1)%2?10.6:7.900;d+=(i?'L':'M')+(12+Math.sin(a)*r).toFixed(1)+' '+(12-Math.cos(a)*r).toFixed(1)}return d})()+'zM12 8.300a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400z"/>';
 const ik=a=>`<svg class="ik" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${IKON[a]||''}</svg>`;
+
+// Ana menü için ince çizgili simgeler
+for(const [id,d] of Object.entries({
+ hikaye:'M5 20l3-6L20 2l-2 6L9 17l-4 3ZM5 12l7 7M7 17l-4 4M2 19l3 3',
+ yeni:'M12 2l10 10-10 10L2 12ZM12 8v8m-4-4h8',
+ onl:'M12 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM2 20a6.5 6.5 0 0 1 13 0M15 5a3.5 3.5 0 0 1 0 7m2 2a6 6 0 0 1 5 6',
+ kitap:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ ayar:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M12 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0'
+}))IKON[id]=`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>`;

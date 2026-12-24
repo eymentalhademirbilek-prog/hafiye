@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Hafiye, tarayıcıda oynanan 3D Osmanlı casusluk ve gizlilik oyunu. Oyuncu karakterini yapar, gece kalelere sızar, on dört hükümdara dokuz farklı yolla suikast düzenler ya da onları diri kaçırır. Kaleye kancalı iple, tünel kazarak, çatlak suru yıkarak ya da koçbaşıyla kapıyı kırarak girer. Kışla kurup asker yazar, kaleyi kuşatıp sancak diker, fethettiği şehri yönetip vergi toplar. Arenada turnuva, idman dövüşü, bahis ve nam vardır. Gece gündüz yaşayan Payitahtta evler, demirci, büyücü, dükkân ve kadı bulunur, dışarıda yayla uzanır. Geceleri meydanda halay çekilir, sur dışında kaplıca vardır, arkadaşlarla online oynanır. Birinci ve üçüncü şahıs, telefon ve bilgisayar. Stealth action game, assassin, castle siege, battering ram, tunnel digging, arena tournament, open city.">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=12241429">
+<link rel="stylesheet" href="css/style.css?v=12241804">
 </head><body>
 <canvas id="game" tabindex="-1" aria-label="Oyun ekranı"></canvas>
 <div id="hud">
@@ -23,12 +23,13 @@
 <form id="yazi" hidden><input type="text" id="yaziK" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="Arkadaşlarına yaz" aria-label="Mesajın"><button>Yolla</button></form>
 <div id="kart"><b></b><span></span></div>
 <div id="emir" hidden></div><div id="yer" hidden></div><div id="silah"></div><div id="hizli"></div>
-<div id="joy" class="tt"><div id="nub"></div></div>
+<div id="extraMoves"><button id="takla"><kbd>Z</kbd>Takla</button><button id="tekme"><kbd>L</kbd>Tekme</button></div><div id="joy" class="tt"><div id="nub"></div></div>
 <div id="tus" class="tt"><button id="tAtk" data-ik="kilic">Vur</button><button id="tUse" data-ik="el">Kullan</button><button id="tBlk" data-ik="blok">Blok</button><button id="tCro" data-ik="egil">Eğil</button><button id="tJmp" data-ik="zipla">Zıpla</button><button id="tRun" data-ik="kos">Koş</button></div>
 </div>
 <section id="pan" hidden></section>
 <main id="menu">
 <section id="panel">
+<div class="nisan" aria-hidden="true"><svg viewBox="0 0 64 42" fill="currentColor"><path d="M39 3a18 18 0 1 0 0 36A19 19 0 1 1 39 3" /><path d="M37 5a16 16 0 1 0 0 32A17 17 0 1 1 37 5M39 8l2.2 10.8L50 21l-8.8 2.2L39 34l-2.2-10.8L28 21l8.8-2.2Z"/></svg></div>
 <h1>Hafiye</h1><p>Bir Osmanlı casusunun hikâyesi</p>
 <nav aria-label="Ana menü">
 <button id="cont" data-ik="hikaye">Hikâyeye başla<small id="who"></small></button>
@@ -36,49 +37,61 @@
 <button id="onlb" data-ik="onl">Online oyna<small id="onls"></small></button>
 <button id="about" data-ik="kitap">Kılavuz</button>
 <button id="opts" data-ik="ayar">Ayarlar</button>
-</nav>
-<p id="hint" role="status"></p>
+<button id="drill">Talim avlusu</button></nav>
+<div class="ipucu"><svg viewBox="0 0 24 28" aria-hidden="true" stroke="currentColor" stroke-width="1.35" fill="none"><circle cx="12" cy="4" r="2.5"/><path d="M4 11l8-5 8 5ZM6 11l1 11-2 3h14l-2-3 1-11M7 22h10M12 14l1.5 3-1.5 3-1.5-3Z"/></svg><p id="hint" role="status"></p></div>
 </section>
 <div id="border" aria-hidden="true"></div>
 <section id="scene" aria-label="Gece İstanbul'u izleyen casus">
-<canvas id="manzara" width="1600" height="1600" aria-hidden="true"></canvas>
+<div id="manzara" aria-hidden="true"></div>
 <div id="ink" aria-hidden="true"><div id="notes"></div></div>
 </section></main>
 <div id="sine"><p id="alt"></p><button id="gec">Geç</button></div>
+<section id="practice" hidden aria-label="Talim avlusu">
+<div class="pTop"><div><small>HAFİYE</small><h2>Talim avlusu</h2></div>
+<div style="display:flex;gap:6px"><button id="playgame" style="padding:5px 9px">Ana menü <span>→</span></button></div></div>
+<div class="pBottom"><div class="pStat"><strong id="phase"></strong><span id="readout"></span></div>
+<div class="pControl"><button id="pauseDemo">Duraklat</button><div class="pTrack"><div id="progress"></div><input type="range" id="timeline" aria-label="Hareket zamanı" min="0" max="1000" value="0" step="1"></div></div>
+<div class="pBtns">
+<button data-show="takla"><kbd>Z</kbd>Takla</button>
+<button data-show="tekme"><kbd>L</kbd>Tekme</button>
+<button data-show="combo"><kbd>R</kbd>İkisini izle</button>
+<button id="slow" aria-pressed="false">Ağır çekim <small id="pace">0,65×</small></button>
+</div><div class="pTip">Bakış açısını değiştirmek için sahneyi sürükle</div></div>
+</section>
 <dialog id="dlg"></dialog>
 <div id="toasts" role="status"></div>
 <div id="kara"></div>
 <div id="yenile" role="status" hidden><span>Yeni sürüm hazır</span><button>Yenile</button></div>
-<script src="js/three.min.js?v=12241429"></script>
-<script src="js/ikon.js?v=12241429"></script>
-<script src="js/isik.js?v=12241429"></script>
-<script src="js/models.js?v=12241429"></script>
-<script src="js/beden.js?v=12241429"></script>
-<script src="js/saray.js?v=12241429"></script>
-<script src="js/data.js?v=12241429"></script>
-<script src="js/core.js?v=12241429"></script>
-<script src="js/engine.js?v=12241429"></script>
-<script src="js/ragdoll.js?v=12241429"></script>
-<script src="js/goren.js?v=12241429"></script>
-<script src="js/ev.js?v=12241429"></script>
-<script src="js/takip.js?v=12241429"></script>
-<script src="js/mission.js?v=12241429"></script>
-<script src="js/kaplica.js?v=12241429"></script>
-<script src="js/city.js?v=12241429"></script>
-<script src="js/ui.js?v=12241429"></script>
-<script src="js/asker.js?v=12241429"></script>
-<script src="js/kusatma.js?v=12241429"></script>
-<script src="js/arena.js?v=12241429"></script>
-<script src="js/oda.js?v=12241429"></script>
-<script src="js/dunya.js?v=12241429"></script>
-<script src="js/odun.js?v=12241429"></script>
-<script src="js/yapi.js?v=12241429"></script>
-<script src="js/kale.js?v=12241429"></script>
-<script src="js/magara.js?v=12241429"></script>
-<script src="js/olay.js?v=12241429"></script>
-<script src="js/ag.js?v=12241429"></script>
-<script src="js/ortak.js?v=12241429"></script>
-<script src="js/kilavuz.js?v=12241429"></script>
-<script src="js/studio.js?v=12241429"></script>
-<script src="js/main.js?v=12241429"></script>
+<script src="js/three.min.js?v=12241804"></script>
+<script src="js/ikon.js?v=12241804"></script>
+<script src="js/isik.js?v=12241804"></script>
+<script src="js/models.js?v=12241804"></script>
+<script src="js/beden.js?v=12241804"></script>
+<script src="js/saray.js?v=12241804"></script>
+<script src="js/data.js?v=12241804"></script>
+<script src="js/core.js?v=12241804"></script>
+<script src="js/engine.js?v=12241804"></script>
+<script src="js/ragdoll.js?v=12241804"></script>
+<script src="js/goren.js?v=12241804"></script>
+<script src="js/ev.js?v=12241804"></script>
+<script src="js/takip.js?v=12241804"></script>
+<script src="js/mission.js?v=12241804"></script>
+<script src="js/kaplica.js?v=12241804"></script>
+<script src="js/city.js?v=12241804"></script>
+<script src="js/ui.js?v=12241804"></script>
+<script src="js/asker.js?v=12241804"></script>
+<script src="js/kusatma.js?v=12241804"></script>
+<script src="js/arena.js?v=12241804"></script>
+<script src="js/oda.js?v=12241804"></script>
+<script src="js/dunya.js?v=12241804"></script>
+<script src="js/odun.js?v=12241804"></script>
+<script src="js/yapi.js?v=12241804"></script>
+<script src="js/kale.js?v=12241804"></script>
+<script src="js/magara.js?v=12241804"></script>
+<script src="js/olay.js?v=12241804"></script>
+<script src="js/ag.js?v=12241804"></script>
+<script src="js/ortak.js?v=12241804"></script>
+<script src="js/kilavuz.js?v=12241804"></script>
+<script src="js/studio.js?v=12241804"></script>
+<script src="js/main.js?v=12241804"></script>
 </body></html>

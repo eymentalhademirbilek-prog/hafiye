@@ -2,7 +2,9 @@
 function studyo(bg='#1f7f8a',z='#134c63'){const scene=new THREE.Scene();scene.background=new THREE.Color(bg);const h=new THREE.HemisphereLight('#eaf6ff','#5a5348',.75),d=new THREE.DirectionalLight('#fff0d0',.75);d.position.set(-2.5,4,4);scene.add(h,d);const c=new THREE.PerspectiveCamera(34,1,.05,60),b=new Build;b.cyl(z,0,-.06,0,2.2,2.4,.12,{n:40});b.cyl('#e8bd55',0,0,0,2.02,2.02,.02,{n:40});b.cyl(z,0,.012,0,1.95,1.95,.02,{n:40});scene.add(b.mesh());return{scene,cam:c,update(){}}}
 /* sahneyi panelin bıraktığı boşluğa ortala */
 function ofset(c,yan){const w=innerWidth,h=innerHeight,dik=w<=720;c.aspect=w/h;if(dik)c.setViewOffset(w,h,0,h*.27,w,h);else c.setViewOffset(w,h,(yan==='sag'?-1:1)*w*.2,0,w,h);c.fov=dik?52:34;c.updateProjectionMatrix()}
-const panel=(html,cls='')=>{const p=$('pan');p.className=cls;p.innerHTML=html;p.hidden=false;return p};
+const panel=(html,cls='')=>{const p=$('pan');p.className=cls;p.innerHTML=html;p.hidden=false;p.scrollTop=0;
+  const bas=p.querySelector('h2');
+  if(bas){bas.tabIndex=-1;bas.focus({preventScroll:true})};return p};
 const panelKapa=()=>{$('pan').hidden=true;$('pan').innerHTML='';G.studio=null};
 function karakterEkran(ayna,son){
   const k={...DEFLOOK,...(S.look||{})};let kaftan=S.kaftan,yakin=0,don=.35,hedefDon=.35,h=null;const st=studyo();G.studio=st;
